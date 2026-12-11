@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PageHero } from '@/components/blocks'
+import { SendStatus } from '@/components/send-status'
 
 export const metadata = { title: 'Thank you | Beta Works', robots: { index: false } }
 
@@ -18,6 +19,9 @@ export default function ThanksPage() {
           Back to home
         </Link>
       </PageHero>
+      <div className="wrap -mt-10 pb-16">
+        <SendStatus />
+      </div>
     </div>
   )
 }

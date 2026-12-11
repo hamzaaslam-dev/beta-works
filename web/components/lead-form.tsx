@@ -25,7 +25,6 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
   const form = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [sending, setSending] = useState(false)
-  const [failed, setFailed] = useState(false)
   const router = useRouter()
   const quote = mode === 'quote'
 
@@ -60,25 +59,29 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
     return get
   }
 
-  // Sends in the background (no trip through formsubmit.co's pages), then moves to /thanks.
-  async function onSubmit(ev: React.FormEvent) {
+  // formsubmit.co takes 10–20 s to answer, so the visitor goes to /thanks at once and the
+  // request finishes in the background (keepalive lets it complete even if the tab closes).
+  function onSubmit(ev: React.FormEvent) {
     ev.preventDefault()
     if (sending || !validate(true)) return
     setSending(true)
-    setFailed(false)
-    try {
-      const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form.current!),
+    sessionStorage.removeItem('lead-failed')
+    fetch(`https://formsubmit.co/ajax/${site.email}`, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(form.current!),
+      keepalive: true,
+    })
+      .then((r) => r.json())
+      .then((j) => {
+        if (String(j.success) !== 'true') throw new Error(j.message)
       })
-      const json = await res.json().catch(() => ({}))
-      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.statusText)
-      router.push('/thanks')
-    } catch {
-      setFailed(true)
-      setSending(false)
-    }
+      .catch(() => {
+        // The thank-you page shows a WhatsApp fallback when this flag appears.
+        sessionStorage.setItem('lead-failed', '1')
+        window.dispatchEvent(new Event('lead-failed'))
+      })
+    router.push('/thanks')
   }
 
   function onWhatsApp() {
@@ -203,15 +206,6 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
         {err('phone')}
       </label>
 
-      {failed && (
-        <p role="alert" className="rounded-xl border border-alert/50 px-4 py-3 text-alert">
-          Your message didn&rsquo;t go through. Please try again, or message us on{' '}
-          <a href={`https://wa.me/${site.whatsapp}`} className="font-semibold underline">
-            WhatsApp
-          </a>
-          .
-        </p>
-      )}
 
       <div className="grid gap-3 sm:flex">
         <button type="submit" disabled={sending} className="btn btn-volt disabled:opacity-70">
