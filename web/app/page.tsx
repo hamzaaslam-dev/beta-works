@@ -1,8 +1,7 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { FaqList, QuoteClose } from '@/components/blocks'
-import { HeroOrb } from '@/components/hero-orb'
+import { HeroBuild } from '@/components/hero-build'
 import { ProjectCard } from '@/components/project-card'
 import { ServiceList } from '@/components/service-list'
 import { faqs, pageMeta, processSteps, projects, services } from '@/lib/content'
@@ -18,80 +17,10 @@ const clients = projects.map((p) => p.name)
 const statement =
   'We are a small senior team of designers and engineers. We build sites that load in a blink on a phone, stores that sell, CRMs that chase every lead, and 3D that makes people stop scrolling.'
 
-function Line({ i, children }: { i: number; children: React.ReactNode }) {
-  return (
-    <span className="line">
-      <span style={{ '--i': i } as React.CSSProperties}>
-        {children}{' '}
-      </span>
-    </span>
-  )
-}
-
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden">
-        {/* Phones: the form lives in the top half, fading out above the headline so text sits on plain black. */}
-        <HeroOrb className="absolute inset-x-0 top-0 -z-10 h-[52svh] [mask-image:linear-gradient(black_65%,transparent)] md:h-full md:[mask-image:none]" />
-        <div className="wrap flex min-h-[100svh] flex-col justify-end pt-24 pb-28 md:pb-14">
-          <h1 className="display text-[clamp(3rem,11.5vw,9rem)] leading-[0.9] tracking-[-0.045em]">
-            <Line i={0}>We build</Line>
-            <Line i={1}>
-              <span className="inline-flex items-center gap-[0.18em]">
-                websites
-                {/* Rotating window of real client work, set inline with the headline. */}
-                <span aria-hidden className="relative inline-block h-[0.72em] w-[1.35em] overflow-hidden rounded-full align-middle md:w-[1.6em]">
-                  {featured.slice(0, 4).map((p, i) => (
-                    <Image
-                      key={p.slug}
-                      src={p.image!}
-                      alt=""
-                      fill
-                      sizes="240px"
-                      priority={i === 0}
-                      className="hero-swap object-cover object-top"
-                      style={{ '--n': i } as React.CSSProperties}
-                    />
-                  ))}
-                </span>
-              </span>
-            </Line>
-            <Line i={2}>
-              that <span className="text-volt-hi">sell.</span>
-            </Line>
-          </h1>
-
-          <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-            <div className="fade-up" style={{ '--i': 0 } as React.CSSProperties}>
-              <p className="lead text-steel">
-                Beta Works designs and develops websites, online stores, 3D experiences, CRMs and apps for businesses in
-                Pakistan and worldwide.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/quote" className="btn btn-volt">
-                  Get a free quote
-                  <ArrowRight className="h-5 w-5" aria-hidden />
-                </Link>
-                <Link href="/work" className="btn btn-line">
-                  See our work
-                </Link>
-              </div>
-            </div>
-            <a
-              href="#work"
-              className="fade-up hidden items-center gap-3 text-sm text-dim hover:text-chrome md:inline-flex"
-              style={{ '--i': 2 } as React.CSSProperties}
-            >
-              <span className="grid h-12 w-12 place-items-center rounded-full border border-line">
-                <ArrowDown className="h-4 w-4" aria-hidden />
-              </span>
-              Selected work
-            </a>
-          </div>
-        </div>
-      </section>
+      <HeroBuild />
 
       {/* Client names */}
       <section aria-label="Clients" className="overflow-hidden border-y border-line py-6">
