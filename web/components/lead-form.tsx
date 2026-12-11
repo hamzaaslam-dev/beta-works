@@ -16,6 +16,9 @@ const budgetOptions = [
 ]
 const timeOptions = ['As soon as possible', 'Within 1–2 months', 'Within 3–6 months', 'Flexible']
 
+// Web3Forms public access key (safe in the browser; it only allows sending to our inbox).
+const WEB3FORMS_KEY = 'f1df3500-1809-4673-9587-a6eb1b15d6cd'
+
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 // 10–15 digits once spaces, dashes and brackets are stripped: covers 03xx… and +92… numbers.
 const phoneOk = (v: string) => /^\+?\d{10,15}$/.test(v.replace(/[\s\-()]/g, ''))
@@ -59,14 +62,14 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
     return get
   }
 
-  // formsubmit.co takes 10–20 s to answer, so the visitor goes to /thanks at once and the
-  // request finishes in the background (keepalive lets it complete even if the tab closes).
+  // The visitor goes to /thanks at once; the request finishes in the background
+  // (keepalive lets it complete even if the tab closes).
   function onSubmit(ev: React.FormEvent) {
     ev.preventDefault()
     if (sending || !validate(true)) return
     setSending(true)
     sessionStorage.removeItem('lead-failed')
-    fetch(`https://formsubmit.co/ajax/${site.email}`, {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: new FormData(form.current!),
@@ -74,7 +77,7 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
     })
       .then((r) => r.json())
       .then((j) => {
-        if (String(j.success) !== 'true') throw new Error(j.message)
+        if (j.success !== true) throw new Error(j.message)
       })
       .catch(() => {
         // The thank-you page shows a WhatsApp fallback when this flag appears.
@@ -112,17 +115,17 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
   return (
     <form
       ref={form}
-      action={`https://formsubmit.co/${site.email}`}
+      action="https://api.web3forms.com/submit"
       method="POST"
       noValidate
       onSubmit={onSubmit}
       className="grid gap-6"
     >
-      <input type="hidden" name="_subject" value={quote ? 'New quote request from the website' : 'New message from the website'} />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_next" value={`${site.url}/thanks`} />
-      <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="subject" value={quote ? 'New quote request from the website' : 'New message from the website'} />
+      <input type="hidden" name="from_name" value="Beta Works website" />
+      <input type="hidden" name="redirect" value={`${site.url}/thanks`} />
+      <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       {quote && (
         <>
