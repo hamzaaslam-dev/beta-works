@@ -3,7 +3,7 @@ import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/json-ld'
 import { faqs, pageMeta, services } from '@/lib/content'
 
 export const metadata = pageMeta(
-  'FAQ | Pricing, Timelines & Process | Beta Works',
+  'Website Development FAQ Pakistan | Beta Works',
   'Answers to common questions about working with Beta Works: how projects start, pricing, ownership, timelines, 3D websites, virtual tours, e-commerce and more.',
   '/faq'
 )

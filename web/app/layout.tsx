@@ -18,7 +18,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: 'Beta Works | Web, 3D & E-commerce Development Studio',
+  title: 'Best Web Development Company in Pakistan | Beta Works',
   description: site.tagline,
   robots: { index: true, follow: true },
   icons: {

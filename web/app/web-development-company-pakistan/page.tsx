@@ -8,8 +8,8 @@ import { ArrowRight } from 'lucide-react'
 const path = '/web-development-company-pakistan'
 
 export const metadata = pageMeta(
-  'Web Development Company in Pakistan | Websites, Stores & Apps | Beta Works',
-  'Beta Works is a web development company serving businesses across Pakistan: websites, e-commerce stores, 3D virtual tours, mobile apps and automation. Quotes in PKR or USD.',
+  'Top Web Development Company in Pakistan | Beta Works',
+  'Web development company serving businesses across Pakistan: websites, e-commerce stores, 3D virtual tours, CRMs and apps. Quotes in PKR or USD.',
   path
 )
 

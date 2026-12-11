@@ -1,0 +1,225 @@
+export type Post = {
+  slug: string
+  title: string
+  description: string
+  date: string // ISO, shown and used for Article schema
+  readMins: number
+  image: string
+  service: string // related service slug, linked at the end of the post
+  sections: { h?: string; p: string[]; list?: string[] }[]
+}
+
+export const posts: Post[] = [
+  {
+    slug: 'website-cost-in-pakistan',
+    title: 'What decides the cost of a website in Pakistan',
+    description:
+      'The real factors behind a website quote in Pakistan: page count, design, content, integrations and hosting, and how to get a quote you can compare.',
+    date: '2026-12-11',
+    readMins: 5,
+    image: '/work/madina.jpg',
+    service: 'web-development',
+    sections: [
+      {
+        p: [
+          'Ask five agencies to quote the same website and you can get five very different numbers. That is rarely because someone is overcharging. It is because each one has pictured a different site. Here is what actually moves the price, so you can brief clearly and compare quotes fairly.',
+        ],
+      },
+      {
+        h: 'Template or custom design',
+        p: [
+          'A theme with your logo and colours is the quickest route. A custom design starts from your customers and your brand, and is drawn page by page before any code is written. Custom takes longer, but it is what makes a site look established rather than familiar.',
+        ],
+      },
+      {
+        h: 'How many page types, not how many pages',
+        p: [
+          'Twenty project pages built from one layout cost far less than twenty different layouts. When you brief an agency, list the kinds of page you need: home, service, project, blog post, contact. That is what gets designed and built.',
+        ],
+      },
+      {
+        h: 'Content',
+        p: [
+          'Copywriting, photography, video and 3D renders are often the hidden part of a budget. Decide early who writes and who supplies images. Waiting on content is the most common reason launches slip.',
+        ],
+      },
+      {
+        h: 'Features and integrations',
+        p: ['Each of these adds design, build and testing time:'],
+        list: [
+          'Online payments or a full store',
+          'Forms that feed a CRM or WhatsApp',
+          'Property listings, filters and search',
+          'Multiple languages, including Urdu',
+          '3D models, virtual tours or scroll animation',
+        ],
+      },
+      {
+        h: 'After launch',
+        p: [
+          'Hosting, domain, security updates and small changes are ongoing costs. Ask every agency what is included after launch and for how long, so you are comparing like with like.',
+        ],
+      },
+      {
+        h: 'Getting a quote you can trust',
+        p: [
+          'Share your goal, a list of page types, the features you need, and a rough budget and deadline. A good agency will tell you what fits the budget and what to leave for later, rather than quoting the moon or cutting corners to win the job.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: '3d-virtual-tours-for-real-estate',
+    title: 'Why real estate developers are adding 3D virtual tours',
+    description:
+      'How browser-based 3D virtual tours help property developers sell off-plan, reach overseas buyers and get better-qualified site visits.',
+    date: '2026-12-04',
+    readMins: 4,
+    image: '/work/podmore.jpg',
+    service: '3d-virtual-tours',
+    sections: [
+      {
+        p: [
+          'Selling a flat that does not exist yet has always relied on brochures and imagination. A 3D virtual tour lets a buyer walk through it from their phone, at night, from another country. Here is why more developers are adding one.',
+        ],
+      },
+      {
+        h: 'Buyers see the space before it is built',
+        p: [
+          'Floor plans are hard to read. A tour shows ceiling height, light, the view from the balcony and how rooms connect. Buyers who understand the space ask better questions and hesitate less.',
+        ],
+      },
+      {
+        h: 'Overseas buyers can visit without flying in',
+        p: [
+          'For many Pakistani developers, a large share of interest comes from abroad. A link that opens straight in the browser, with no app or headset, lets a buyer in Dubai or London tour the unit and share it with family.',
+        ],
+      },
+      {
+        h: 'Fewer wasted site visits',
+        p: [
+          'When someone books a visit after taking the tour, they have already decided the layout works for them. Your sales team spends its time on serious buyers.',
+        ],
+      },
+      {
+        h: 'What a good tour includes',
+        p: ['The best tours do more than spin a camera around a room:'],
+        list: [
+          'Day and night lighting',
+          'A floor plan to jump between rooms',
+          'Hotspots with finishes, sizes and prices',
+          'An enquiry button inside the tour',
+          'Fast loading on a mid-range phone',
+        ],
+      },
+      {
+        p: [
+          'Podmore Place, an apartment tour we built, shows all of these working in a normal browser. If you are planning a launch, a tour built from your architect’s drawings can be ready before the first brick is laid.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'shopify-or-custom-online-store',
+    title: 'Shopify or a custom online store: which should you choose?',
+    description:
+      'A plain comparison of Shopify and custom-built e-commerce for businesses in Pakistan: cost, speed to launch, payments, flexibility and growth.',
+    date: '2026-11-27',
+    readMins: 5,
+    image: '/work/orient.jpg',
+    service: 'ecommerce-development',
+    sections: [
+      {
+        p: [
+          'Most businesses starting to sell online ask the same question: use a platform like Shopify, or build our own store? Both are right for someone. Here is how to tell which is right for you.',
+        ],
+      },
+      {
+        h: 'Choose Shopify when',
+        p: [],
+        list: [
+          'You want to launch in weeks, not months',
+          'Your catalogue is standard products with simple variants',
+          'You would rather pay a monthly fee than maintain servers',
+          'The apps you need already exist in its app store',
+        ],
+      },
+      {
+        h: 'Choose a custom store when',
+        p: [],
+        list: [
+          'Your pricing is unusual: quotes, trade accounts, made-to-measure',
+          'You need deep links to your own stock, ERP or delivery systems',
+          'Monthly app and transaction fees add up to more than a build',
+          'The shopping experience itself is how you stand out',
+        ],
+      },
+      {
+        h: 'Payments in Pakistan',
+        p: [
+          'Check early which local gateways, wallets and cash-on-delivery flows you need. Cash on delivery is still a large share of orders for many Pakistani stores, and handling it well, with order confirmation and returns, matters as much as card payments.',
+        ],
+      },
+      {
+        h: 'Speed matters more than either choice',
+        p: [
+          'Most of your customers will shop on a phone, often on mobile data. A slow store loses sales whichever platform it runs on. Keep images light, keep the checkout short, and test on a real mid-range phone.',
+        ],
+      },
+      {
+        h: 'Our honest default',
+        p: [
+          'Start on Shopify if it fits, and move to custom when the platform starts to hold you back. If your business already has needs it cannot meet, build custom from the start rather than fighting it.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'custom-crm-vs-off-the-shelf',
+    title: 'Custom CRM or off-the-shelf: what growing teams should know',
+    description:
+      'When an off-the-shelf CRM is enough, when a custom CRM pays off, and what to plan for so every lead gets followed up.',
+    date: '2026-11-20',
+    readMins: 4,
+    image: '/work/minicrm.jpg',
+    service: 'crm-development',
+    sections: [
+      {
+        p: [
+          'Leads arrive from ads, WhatsApp, calls and your website. If they end up in a spreadsheet, some are never called back. A CRM fixes that, but which kind?',
+        ],
+      },
+      {
+        h: 'Off-the-shelf works when',
+        p: [
+          'Your sales process looks like everyone else’s: a lead comes in, someone calls, a deal moves through a few stages. Popular CRMs handle that well and are quick to set up.',
+        ],
+      },
+      {
+        h: 'Custom pays off when',
+        p: ['Teams usually outgrow a generic CRM for one of these reasons:'],
+        list: [
+          'Leads must be routed by project, city or language',
+          'Your team lives in WhatsApp, not email',
+          'Per-seat pricing gets expensive as the team grows',
+          'You need reports no standard dashboard gives you',
+          'You want the data in your own hands',
+        ],
+      },
+      {
+        h: 'What every CRM must get right',
+        p: [
+          'Whichever you choose, the test is simple: does every lead get a fast first response, and can you see where each sale came from? Alerts, ownership and source tracking matter more than features you will never open.',
+        ],
+      },
+      {
+        p: [
+          'Mini CRM, one of our recent builds, was designed around one idea: every lead gets a call. If your current tools make that hard, it may be time for something built around how your team actually sells.',
+        ],
+      },
+    ],
+  },
+]
+
+export const formatDate = (iso: string) =>
+  new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

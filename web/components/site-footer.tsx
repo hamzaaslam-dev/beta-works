@@ -5,6 +5,7 @@ import { site, services } from '@/lib/content'
 const studio = [
   ['Work', '/work'],
   ['About', '/about'],
+  ['Blog', '/blog'],
   ['FAQ', '/faq'],
   ['Get a quote', '/quote'],
   ['Contact', '/contact'],

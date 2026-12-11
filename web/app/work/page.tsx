@@ -5,8 +5,8 @@ import { ProjectCard } from '@/components/project-card'
 import { pageMeta, projects } from '@/lib/content'
 
 export const metadata = pageMeta(
-  'Our Work | Websites, Stores, 3D Tours & CRMs We Built | Beta Works',
-  'Selected Beta Works projects: real estate and corporate websites, e-commerce stores, 3D virtual tours, 3D animated sites, learning simulations and CRMs.',
+  'Portfolio | Websites & 3D Tours Built in Pakistan | Beta Works',
+  'Live projects by Beta Works: real estate websites, e-commerce stores, 3D virtual tours, 3D animated websites and CRMs for clients in Pakistan and abroad.',
   '/work'
 )
 

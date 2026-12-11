@@ -4,7 +4,7 @@ import { LeadForm } from '@/components/lead-form'
 import { pageMeta, site } from '@/lib/content'
 
 export const metadata = pageMeta(
-  'Get a Free Quote | Website, App & 3D Project Pricing | Beta Works',
+  'Free Website & E-commerce Quote in Pakistan | Beta Works',
   'Answer five short questions about your website, store, app or 3D project and get a plan and price from Beta Works within 24 hours on working days.',
   '/quote'
 )

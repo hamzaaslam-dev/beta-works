@@ -3,8 +3,8 @@ import { JsonLd, breadcrumbSchema } from '@/components/json-ld'
 import { pageMeta } from '@/lib/content'
 
 export const metadata = pageMeta(
-  'About Beta Works | Senior Design & Development Studio',
-  'Beta Works is a distributed team of senior designers and engineers building websites, 3D experiences, stores and apps for clients in Pakistan and worldwide.',
+  'About Beta Works | Web Development Agency in Pakistan',
+  'Beta Works is a web design and development agency in Pakistan building websites, e-commerce stores, 3D experiences and apps for clients worldwide.',
   '/about'
 )
 

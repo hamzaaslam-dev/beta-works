@@ -56,9 +56,9 @@ export const services: Service[] = [
     slug: 'web-development',
     name: 'Web Development',
     short: 'Fast marketing sites, web apps and dashboards built on React and Next.js.',
-    metaTitle: 'Web Development Services | Next.js & React Websites | Beta Works',
+    metaTitle: 'Website Development Services in Pakistan | Beta Works',
     metaDescription:
-      'Custom website and web app development with React and Next.js. Fast on phones, built to rank on Google and easy to update. Get a quote from Beta Works.',
+      'Professional website development in Pakistan for businesses and real estate. Fast, mobile-first sites built to rank on Google. Free quote in PKR or USD.',
     h1: 'Web development that loads fast and ranks',
     intro:
       'We design and build marketing sites, web apps and dashboards with React, Next.js and TypeScript. Every build is tuned for phones first, measured against Core Web Vitals and structured so search engines can read it.',
@@ -119,9 +119,9 @@ export const services: Service[] = [
     slug: '3d-animated-websites',
     name: '3D Animated Websites',
     short: 'Interactive 3D and scroll-driven animation that still loads fast on a phone.',
-    metaTitle: '3D Animated Website Design & Development | Beta Works',
+    metaTitle: '3D Animated Website Design in Pakistan | Beta Works',
     metaDescription:
-      'Modern 3D animated websites with WebGL, Three.js and scroll-driven motion. Built to stay fast on mobile and readable by search engines. Request a quote.',
+      'Award-style 3D animated websites built in Pakistan with WebGL, Three.js and scroll animation. Fast on mobile and SEO-friendly. Get a free quote from Beta Works.',
     h1: '3D animated websites that move with the visitor',
     intro:
       'We build websites where products rotate, scenes respond to scroll and pages feel alive, using WebGL and Three.js. The 3D is real, rendered in the browser, and engineered so it does not slow the page down on a phone.',
@@ -180,9 +180,9 @@ export const services: Service[] = [
     slug: '3d-virtual-tours',
     name: '3D Virtual Tours',
     short: 'Walk-through tours of properties, showrooms and venues that open in any browser.',
-    metaTitle: '3D Virtual Tours for Real Estate, Hotels & Showrooms | Beta Works',
+    metaTitle: '3D Virtual Tours in Pakistan for Real Estate | Beta Works',
     metaDescription:
-      '360° and 3D virtual tours for real estate, hotels, showrooms and campuses. Open in any browser, no app needed. Get a quote from Beta Works.',
+      '3D and 360° virtual tours in Pakistan for real estate projects, hotels and showrooms. Sell off-plan to local and overseas buyers. No app needed. Free quote.',
     h1: '3D virtual tours that let buyers walk in from anywhere',
     intro:
       'We build virtual tours that open straight from a link: no app, no headset. Visitors look around, move between rooms and tap hotspots for details, whether the space is already built or still on the drawing board.',
@@ -241,9 +241,9 @@ export const services: Service[] = [
     slug: 'ecommerce-development',
     name: 'E-commerce Development',
     short: 'Shopify and custom online stores designed to turn browsers into buyers.',
-    metaTitle: 'E-commerce Website Development | Shopify & Custom Stores | Beta Works',
+    metaTitle: 'E-commerce Website Development in Pakistan | Beta Works',
     metaDescription:
-      'E-commerce development on Shopify and custom stacks: fast storefronts, smooth checkout, local and international payments. Get a quote from Beta Works.',
+      'E-commerce development in Pakistan on Shopify and custom builds: fast online stores, easy checkout, local payments and cash on delivery. Get a free quote.',
     h1: 'E-commerce stores built to sell',
     intro:
       'We build online stores on Shopify and custom stacks: custom themes, headless storefronts, payment and courier integrations. The focus is a store that loads quickly, is easy to shop on a phone and is simple for your team to run.',
@@ -303,9 +303,9 @@ export const services: Service[] = [
     slug: 'crm-development',
     name: 'CRM Development',
     short: 'Custom CRMs that track every lead from first form to closed sale.',
-    metaTitle: 'Custom CRM Development | Lead Tracking & Sales Pipelines | Beta Works',
+    metaTitle: 'Custom CRM Development in Pakistan | Beta Works',
     metaDescription:
-      'Custom CRM development for agencies, real estate and sales teams: lead pipelines, role-based access, WhatsApp and Meta lead ad integration, live dashboards. Get a quote.',
+      'Custom CRM software development in Pakistan for real estate and sales teams: lead pipelines, WhatsApp and Meta lead ads, live dashboards. Free quote.',
     h1: 'Custom CRMs built around how your team sells',
     intro:
       'Off-the-shelf CRMs make you change how you work. We build CRMs that fit your pipeline: leads arrive from your ads and forms, the right person is alerted in seconds, and every sale is traced back to where it came from.',
@@ -364,9 +364,9 @@ export const services: Service[] = [
     slug: 'simulation-based-learning',
     name: 'Simulation-Based Learning',
     short: 'Interactive simulations that let students and staff learn by doing.',
-    metaTitle: 'Simulation-Based Learning Development | Interactive Training | Beta Works',
+    metaTitle: 'Simulation-Based Learning Development in Pakistan | Beta Works',
     metaDescription:
-      'Custom interactive simulations for schools, universities and workplace training. Learners change the inputs and see the result. Request a quote from Beta Works.',
+      'Interactive learning simulations built in Pakistan for schools, universities and corporate training. Learners try, change and see results. Get a free quote.',
     h1: 'Simulation-based learning: teach it by letting them try it',
     intro:
       'We build interactive simulations for education and training. Instead of reading about a concept, learners change the inputs and watch what happens, in the browser, on any device. Try the pendulum below: it is a small example of the idea.',
@@ -426,9 +426,9 @@ export const services: Service[] = [
     slug: 'mobile-app-development',
     name: 'Mobile App Development',
     short: 'iOS and Android apps with Flutter, React Native, Swift and Kotlin.',
-    metaTitle: 'Mobile App Development | iOS, Android & Flutter | Beta Works',
+    metaTitle: 'Mobile App Development Company in Pakistan | Beta Works',
     metaDescription:
-      'iOS and Android app development with Flutter, React Native, Swift and Kotlin. From first design to App Store and Play Store release. Get a quote.',
+      'iOS and Android app development in Pakistan with Flutter and React Native, from first design to App Store and Play Store launch. Get a free quote.',
     h1: 'Mobile apps for iOS and Android',
     intro:
       'We build cross-platform and native apps with Flutter, React Native, Swift and Kotlin, and take them through App Store and Play Store release. Builds are set up with automated testing and crash reporting from day one.',
@@ -480,9 +480,9 @@ export const services: Service[] = [
     slug: 'automation',
     name: 'Automation',
     short: 'Connect your tools and remove repetitive work with n8n, Make, Zapier and custom pipelines.',
-    metaTitle: 'Business Process Automation | n8n, Make & Zapier | Beta Works',
+    metaTitle: 'Business Automation Services in Pakistan | Beta Works',
     metaDescription:
-      'Business automation with n8n, Make, Zapier and custom pipelines. Connect your CRM, forms, WhatsApp and spreadsheets so routine work runs itself.',
+      'Business process automation in Pakistan with n8n, Make and Zapier. Connect your CRM, forms, WhatsApp and sheets so routine work runs itself. Free quote.',
     h1: 'Automation that takes the busywork off your team',
     intro:
       'We map how work moves through your business, then connect your tools so routine steps happen on their own. We use n8n, Make, Zapier and Pipedream, or write custom pipelines when off-the-shelf tools are not enough.',

@@ -7,8 +7,8 @@ import { ServiceList } from '@/components/service-list'
 import { faqs, pageMeta, processSteps, projects, services } from '@/lib/content'
 
 export const metadata = pageMeta(
-  'Beta Works | Web, 3D & E-commerce Development Studio',
-  'Beta Works builds fast websites, 3D animated sites, virtual tours, online stores, CRMs, learning simulations and mobile apps for businesses in Pakistan and worldwide.',
+  'Best Web Development Company in Pakistan | Beta Works',
+  'Beta Works is a web development company in Pakistan building websites, e-commerce stores, 3D virtual tours, 3D animated websites, CRMs and apps. Free quote.',
   '/'
 )
 

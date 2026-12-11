@@ -5,8 +5,8 @@ import { LeadForm } from '@/components/lead-form'
 import { pageMeta, site } from '@/lib/content'
 
 export const metadata = pageMeta(
-  'Contact Beta Works | Email, Phone & WhatsApp',
-  'Contact Beta Works by email, phone or WhatsApp. We reply within 24 hours on working days.',
+  'Contact Beta Works | Web Development Company in Pakistan',
+  'Contact Beta Works, a web development company in Pakistan, by email, phone or WhatsApp. We reply within 24 hours on working days.',
   '/contact'
 )
 

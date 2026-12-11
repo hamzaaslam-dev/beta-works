@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { services, site } from '@/lib/content'
+import { posts } from '@/lib/posts'
 
 export const dynamic = 'force-static'
 
@@ -10,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.map((s) => `/services/${s.slug}`),
     '/work',
     '/about',
+    '/blog',
+    ...posts.map((p) => `/blog/${p.slug}`),
     '/quote',
     '/contact',
     '/faq',
