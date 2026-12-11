@@ -535,7 +535,7 @@ export const services: Service[] = [
 export const faqs: Faq[] = [
   {
     q: 'How fast can we start?',
-    a: 'Most projects kick off within one week. Once the scope is agreed, we slot in a senior squad (designer, engineer, PM) and hold a discovery sprint in the first 3–5 days.',
+    a: 'Most projects kick off within one week. Once the scope is agreed, the team that will build it (designer, developer, project lead) starts and hold a discovery sprint in the first 3–5 days.',
   },
   {
     q: 'Do you work fixed-price or retainer?',

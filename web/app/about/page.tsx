@@ -1,6 +1,7 @@
+import Image from 'next/image'
 import { PageHero, QuoteClose } from '@/components/blocks'
 import { JsonLd, breadcrumbSchema } from '@/components/json-ld'
-import { pageMeta } from '@/lib/content'
+import { pageMeta, site } from '@/lib/content'
 
 export const metadata = pageMeta(
   'About Beta Works | Web Development Agency in Pakistan',
@@ -8,13 +9,20 @@ export const metadata = pageMeta(
   '/about'
 )
 
+const team = [
+  { name: 'Muhammad Alyan Bukhari', role: 'Co-founder & Creative Director', image: '/team/alyan.jpg' },
+  { name: 'Hamza Aslam', role: 'Co-founder & Lead Developer', image: '/team/hamza.jpg' },
+  { name: 'Shehroz Mazhar', role: '3D & Frontend Developer', image: '/team/shehroz.jpg' },
+  { name: 'Usman Hassan', role: 'Project & Client Manager', image: null },
+]
+
 const values = [
-  ['Senior-only squads', 'Every engineer and designer on your project has 6+ years of experience. No juniors practicing on your product.'],
+  ['A small team, on purpose', 'Four people, no account managers in between. The people you talk to are the people building your project.'],
   ['Outcomes over outputs', 'We measure ourselves in your revenue, retention and reduced cost, not hours logged or tickets closed.'],
   ['Radical transparency', "Shared boards, shared chat, weekly demos, open pricing. You always know what's happening and why."],
   ['Built to hand off', 'Clean code, full documentation, knowledge transfer. You keep the keys.'],
   ['Design and engineering as one', 'Designers live in the code, engineers live in the design files. The seams that slow teams down are gone.'],
-  ['Ship quietly, ship fast', 'Less theatre, more delivery. Small senior teams, short cycles and products that hold up in production.'],
+  ['Ship quietly, ship fast', 'Less theatre, more delivery. A small team, short cycles and products that hold up in production.'],
 ]
 
 export default function AboutPage() {
@@ -23,7 +31,7 @@ export default function AboutPage() {
       <PageHero
         crumbs={[['About', '/about']]}
         title="A studio for builders who refuse to wait"
-        lead="Beta Works is a distributed team of senior designers and engineers."
+        lead="Beta Works is a team of four designers and developers building websites, stores, 3D experiences and CRMs."
       />
       <section className="wrap grid gap-x-12 gap-y-6 pb-16 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:pb-24">
         <h2 className="display h2">Built by operators, for operators</h2>
@@ -33,10 +41,36 @@ export default function AboutPage() {
             watching great ideas die in tickets, committees and six-month timelines.
           </p>
           <p>
-            So we built the studio we wished existed: small, senior, opinionated. Every project is led by someone who has
+            So we built the studio we wished existed: small, hands-on, opinionated. Every project is led by someone who has
             scars, not slides. Every decision is tied to business outcomes, shipped in weeks, not quarters.
           </p>
         </div>
+      </section>
+      <section className="wrap pb-16 md:pb-24" aria-labelledby="team-title">
+        <h2 id="team-title" className="display h2 mb-10">Meet our team</h2>
+        <ul className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4 lg:gap-x-8">
+          {team.map((m) => (
+            <li key={m.name} className="rise">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-plate">
+                {m.image ? (
+                  <Image
+                    src={m.image}
+                    alt={`${m.name}, ${m.role} at Beta Works`}
+                    fill
+                    sizes="(min-width: 1024px) 25vw, 50vw"
+                    className="object-cover object-top grayscale-[0.15]"
+                  />
+                ) : (
+                  <span aria-hidden className="display grid h-full place-items-center text-[clamp(3rem,8vw,5rem)] text-volt-hi">
+                    {m.name.split(' ').map((w) => w[0]).join('')}
+                  </span>
+                )}
+              </div>
+              <h3 className="display mt-4 text-lg leading-tight md:text-xl">{m.name}</h3>
+              <p className="mt-1 text-sm text-dim md:text-base">{m.role}</p>
+            </li>
+          ))}
+        </ul>
       </section>
       <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">How we work</h2>
@@ -51,6 +85,15 @@ export default function AboutPage() {
       </section>
       <QuoteClose title="Work with a team that ships." />
       <JsonLd data={breadcrumbSchema([['About', '/about']])} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          name: site.name,
+          url: site.url,
+          employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role, ...(m.image && { image: site.url + m.image }) })),
+        }}
+      />
     </>
   )
 }

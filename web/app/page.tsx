@@ -15,7 +15,7 @@ export const metadata = pageMeta(
 const featured = projects.filter((p) => p.image)
 const clients = projects.map((p) => p.name)
 const statement =
-  'We are a small senior team of designers and engineers. We build sites that load in a blink on a phone, stores that sell, CRMs that chase every lead, and 3D that makes people stop scrolling.'
+  'We are a team of four designers and developers. We build sites that load in a blink on a phone, stores that sell, CRMs that chase every lead, and 3D that makes people stop scrolling.'
 
 export default function HomePage() {
   return (
