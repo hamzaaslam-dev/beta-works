@@ -1,151 +1,98 @@
-import { Globe, Smartphone, ShoppingBag, Workflow, Palette } from 'lucide-react'
-import { SplineSceneBasic } from '@/components/ui/spline-scene-basic'
-import HighlightCard from '@/components/ui/highlight-card'
-import { Marquee } from '@/components/marquee'
-import { SectionHeading } from '@/components/section-heading'
-import { CtaBand } from '@/components/cta-band'
-import { Reveal, RevealItem, RevealStagger } from '@/components/reveal'
-import { services } from '@/lib/content'
+import Link from 'next/link'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { Scene } from '@/components/scene'
+import { FaqList, QuoteClose, ServiceIndex } from '@/components/blocks'
+import { faqs, pageMeta, processSteps, projects, services } from '@/lib/content'
 
-const icons = {
-  web: Globe,
-  mobile: Smartphone,
-  shopify: ShoppingBag,
-  automation: Workflow,
-  design: Palette,
-} as const
-
-const homeOrder = ['web', 'mobile', 'shopify', 'automation', 'design'] as const
-
-const process = [
-  {
-    num: '01 / Discover',
-    title: 'Deep-dive & strategy',
-    body: 'We audit the business, users and constraints. You leave session one with clarity, not a slide deck.',
-    tag: 'Week 1',
-  },
-  {
-    num: '02 / Design',
-    title: 'Design the experience',
-    body: 'High-fidelity prototypes, brand and systems — validated with real users before a line of code is written.',
-    tag: 'Weeks 2–3',
-  },
-  {
-    num: '03 / Build',
-    title: 'Engineer in sprints',
-    body: 'Weekly demos, shared Linear, direct Slack — you watch the product come together, not wait for a reveal.',
-    tag: 'Weeks 3–8',
-  },
-  {
-    num: '04 / Launch',
-    title: 'Ship & scale',
-    body: 'Deploy, analyse, iterate. We stay with you after launch to measure what matters and compound growth.',
-    tag: 'Ongoing',
-  },
-]
-
-function splitSummary(summary: string): string[] {
-  const parts = summary
-    .split(/[—–-]/)
-    .map((p) => p.trim())
-    .filter(Boolean)
-  if (parts.length >= 2) {
-    return [parts[0] + (summary.includes('—') || summary.includes('–') ? '.' : ''), ...parts.slice(1)]
-  }
-  // Fall back: soft-wrap into ~2 lines by sentence-ish chunks
-  const mid = Math.ceil(summary.length / 2)
-  const breakAt = summary.lastIndexOf(' ', mid)
-  if (breakAt > 20) {
-    return [summary.slice(0, breakAt).trim(), summary.slice(breakAt).trim()]
-  }
-  return [summary]
-}
+export const metadata = pageMeta(
+  'Beta Works | Web, 3D & E-commerce Development Studio',
+  'Beta Works builds fast websites, 3D animated sites, virtual tours, online stores, learning simulations and mobile apps for businesses in Pakistan and worldwide.',
+  '/'
+)
 
 export default function HomePage() {
-  const cards = homeOrder.map((id) => services.find((s) => s.id === id)!).filter(Boolean)
-
   return (
-    <main className="overflow-x-hidden bg-[#020617]">
-      <SplineSceneBasic />
-
-      <Marquee />
-
-      <section id="services" className="relative mx-auto max-w-6xl px-4 py-24 md:px-6">
-        <Reveal>
-          <SectionHeading
-            eyebrow="What we do"
-            title={
-              <>
-                A full-stack studio for{' '}
-                <span className="bg-gradient-to-r from-sky-200 via-blue-300 to-indigo-200 bg-clip-text text-transparent">
-                  ambitious teams.
-                </span>
-              </>
-            }
-            lead="Five deep capabilities, one connected team. Whether you need a flagship product or a focused sprint, we plug in and ship outcomes — not deliverables."
-          />
-        </Reveal>
-
-        <RevealStagger className="grid grid-cols-1 items-stretch justify-items-center gap-6 sm:grid-cols-2 lg:grid-cols-3 md:gap-8">
-          {cards.map((service, index) => {
-            const Icon = icons[service.id as keyof typeof icons]
-            return (
-              <RevealItem key={service.id} index={index} className="flex h-full w-full max-w-[350px]">
-                <HighlightCard
-                  href={`/services#${service.id}`}
-                  title={service.name}
-                  description={splitSummary(service.summary)}
-                  icon={<Icon className="h-8 w-8 text-sky-200" />}
-                />
-              </RevealItem>
-            )
-          })}
-        </RevealStagger>
+    <>
+      <section className="blueprint">
+        <div className="wrap grid items-center gap-8 pt-10 pb-12 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:pt-20 md:pb-24">
+          <div>
+            <h1 className="display h1 hero-rise">Websites, 3D experiences and online stores, engineered to win customers.</h1>
+            <p className="lead hero-rise mt-6" style={{ '--i': 1 } as React.CSSProperties}>
+              Beta Works is a design and development studio. We build the site, the store or the app, make it fast on
+              every phone, and stay until it is bringing in business.
+            </p>
+            <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ '--i': 2 } as React.CSSProperties}>
+              <Link href="/quote" className="btn btn-volt">
+                Get a free quote
+                <ArrowRight className="h-5 w-5" aria-hidden />
+              </Link>
+              <Link href="/work" className="btn btn-line">
+                See our work
+              </Link>
+            </div>
+          </div>
+          <Scene variant="stack" className="frame aspect-[4/3] md:aspect-square" />
+        </div>
       </section>
 
-      <section className="relative mx-auto max-w-6xl px-4 py-24 md:px-6">
-        <Reveal>
-          <SectionHeading
-            eyebrow="How we work"
-            title="A proven process, zero guesswork."
-            lead="A transparent operating system that gets from idea to launch in weeks — not quarters."
-          />
-        </Reveal>
-        <RevealStagger className="space-y-3">
-          {process.map((step, i) => (
-            <RevealItem key={step.num} index={i}>
-              <div className="group grid items-center gap-4 rounded-[22px] border border-white/10 bg-white/[0.03] px-5 py-5 transition-colors duration-200 hover:border-sky-300/30 hover:bg-white/[0.05] md:grid-cols-[160px_1fr_120px] md:px-6">
-                <div className="font-mono text-xs tracking-[0.14em] text-sky-300/80 uppercase">
-                  {step.num}
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">{step.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-400">{step.body}</p>
-                </div>
-                <div className="justify-self-start rounded-full border border-white/10 px-3 py-1 text-xs text-slate-300 md:justify-self-end">
-                  {step.tag}
-                </div>
-              </div>
-            </RevealItem>
+      <section className="wrap py-16 md:py-24">
+        <h2 className="display h2">What we build</h2>
+        <p className="lead mt-4 mb-10">Eight services, one team. Each has its own page with details and a live example.</p>
+        <ServiceIndex items={services} />
+      </section>
+
+      <section className="volt-field">
+        <div className="wrap py-16 md:py-24">
+          <h2 className="display h2 max-w-[18ch]">From first call to launch in weeks, not quarters</h2>
+          <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((s, i) => (
+              <li key={s.title} className="rise border-t-2 border-volt-ink pt-4">
+                <p className="text-[0.95rem] font-semibold">
+                  Step {i + 1} · {s.when}
+                </p>
+                <h3 className="display h3 mt-2">{s.title}</h3>
+                <p className="mt-3 font-medium">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="wrap py-16 md:py-24">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="display h2">Recent work</h2>
+          <Link href="/work" className="inline-flex min-h-11 items-center gap-2 font-semibold text-volt-hi hover:text-chrome">
+            All projects <ArrowRight className="h-5 w-5" aria-hidden />
+          </Link>
+        </div>
+        <ul>
+          {projects.slice(0, 4).map((p) => (
+            <li key={p.slug} className="rule draw">
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid gap-x-8 gap-y-1 py-6 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)_minmax(0,5fr)_auto] md:items-center"
+              >
+                <span className="display h3 group-hover:text-volt-hi">{p.name}</span>
+                <span className="text-[0.95rem] text-volt-hi">{p.tag}</span>
+                <span className="text-dim">{p.description}</span>
+                <ArrowUpRight className="hidden h-6 w-6 text-volt md:block" aria-hidden />
+              </a>
+            </li>
           ))}
-        </RevealStagger>
+        </ul>
       </section>
 
-      <Reveal>
-        <CtaBand
-          title={
-            <>
-              Your next chapter,{' '}
-              <span className="bg-gradient-to-r from-sky-200 via-blue-300 to-indigo-200 bg-clip-text text-transparent">
-                shipped.
-              </span>
-            </>
-          }
-          body="Tell us about your product, timeline or the problem you're chasing. We'll send a custom plan and rough quote within 24 hours."
-          secondaryHref="mailto:info@beta-works.com"
-          secondaryLabel="info@beta-works.com"
-        />
-      </Reveal>
-    </main>
+      <section className="wrap pb-16 md:pb-24">
+        <h2 className="display h2 mb-8">Questions people ask first</h2>
+        <FaqList faqs={faqs.slice(0, 4)} />
+        <Link href="/faq" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-volt-hi hover:text-chrome">
+          All questions <ArrowRight className="h-5 w-5" aria-hidden />
+        </Link>
+      </section>
+
+      <QuoteClose />
+    </>
   )
 }

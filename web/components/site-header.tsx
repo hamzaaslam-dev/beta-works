@@ -2,13 +2,12 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState } from 'react'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowRight, Menu, MessageCircle, X } from 'lucide-react'
 import { BrandLogo } from '@/components/brand-logo'
-import { cn } from '@/lib/utils'
+import { services, site } from '@/lib/content'
 
 const links = [
-  { href: '/', label: 'Home' },
   { href: '/services', label: 'Services' },
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
@@ -19,73 +18,101 @@ export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
-  const isActive = (href: string) =>
-    href === '/' ? pathname === '/' : pathname.startsWith(href)
+  // Close the menu on navigation and stop the page scrolling behind it.
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
+  }, [open])
+
+  const active = (href: string) => pathname === href || pathname.startsWith(href + '/')
+  const onQuote = pathname === '/quote'
 
   return (
-    <header className="fixed top-4 right-0 left-0 z-50 px-4">
-      <div className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#07111f]/75 px-5 py-2.5 text-sm text-slate-100 shadow-[0_18px_50px_rgba(5,15,40,0.35)] backdrop-blur-xl">
-        <BrandLogo variant="horizontal" size="sm" />
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-ink">
+        <div className="wrap flex h-16 items-center justify-between gap-4">
+          <BrandLogo className="h-7 w-auto md:h-8" />
 
-        <nav className="hidden items-center gap-6 text-slate-300 md:flex" aria-label="Primary">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                'transition-colors hover:text-white',
-                isActive(link.href) && 'text-white'
-              )}
-            >
-              {link.label}
+          <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={active(l.href) ? 'page' : undefined}
+                className="text-[0.95rem] text-dim transition-colors hover:text-chrome aria-[current]:text-chrome"
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link href="/quote" className="btn btn-volt hidden !min-h-10 !px-4 text-sm md:inline-flex">
+              Get a quote
             </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href="/contact"
-            className="hidden items-center gap-1.5 rounded-full bg-gradient-to-r from-blue-500 to-sky-400 px-4 py-2 text-xs font-semibold text-slate-950 shadow-[0_10px_30px_rgba(37,99,235,0.35)] sm:inline-flex"
-          >
-            Start a project
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-          <button
-            type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white md:hidden"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
-          >
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+            <button
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center text-chrome md:hidden"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
       {open && (
-        <div className="mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-3xl border border-white/10 bg-[#07111f]/95 p-4 text-slate-100 shadow-xl backdrop-blur-xl md:hidden">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className={cn(
-                'rounded-2xl px-4 py-3 transition-colors hover:bg-white/5',
-                isActive(link.href) && 'bg-white/5 text-white'
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            href="/contact"
-            onClick={() => setOpen(false)}
-            className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-500 to-sky-400 px-4 py-3 text-sm font-semibold text-slate-950"
-          >
-            Start a project
-            <ArrowRight className="h-4 w-4" />
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-ink pb-28 md:hidden"
+        >
+          <div className="wrap py-6">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} className="display flex min-h-14 items-center border-b border-line text-2xl">
+                {l.label}
+              </Link>
+            ))}
+            <p className="mt-8 mb-1 text-sm text-dim">Services</p>
+            {services.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/services/${s.slug}`}
+                className="flex min-h-12 items-center justify-between border-b border-line text-steel"
+              >
+                {s.name}
+                <ArrowRight className="h-4 w-4 text-volt" aria-hidden />
+              </Link>
+            ))}
+          </div>
+        </nav>
+      )}
+
+      {/* Phone-only action bar: the two things a visitor on a phone wants to do. */}
+      {!onQuote && !open && (
+        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1fr_auto] gap-2 border-t border-line bg-ink p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+          <Link href="/quote" className="btn btn-volt">
+            Get a quote
+            <ArrowRight className="h-5 w-5" aria-hidden />
           </Link>
+          <a
+            href={`https://wa.me/${site.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-line !px-4"
+            aria-label="Chat on WhatsApp"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden />
+            WhatsApp
+          </a>
         </div>
       )}
-    </header>
+    </>
   )
 }

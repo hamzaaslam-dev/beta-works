@@ -1,195 +1,612 @@
+import type { Metadata } from 'next'
+
 export const site = {
   name: 'Beta Works',
+  url: 'https://www.beta-works.com',
   email: 'info@beta-works.com',
-  phone: '+92 3006180018',
+  phone: '+92 300 6180018',
   phoneHref: 'tel:+923006180018',
+  whatsapp: '923006180018',
   linkedin: 'https://www.linkedin.com/company/120904548/',
   tagline:
-    'A global digital studio engineering the future of business — one product, platform and brand at a time.',
-  location: 'Remote · Global',
+    'A digital studio building websites, 3D experiences, online stores and apps for businesses in Pakistan and worldwide.',
+  location: 'Remote · Pakistan and worldwide',
 } as const
 
+/** One place for per-page title, description, canonical and share tags. */
+export function pageMeta(title: string, description: string, path: string): Metadata {
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      url: path,
+      siteName: site.name,
+      type: 'website',
+      images: [{ url: '/brand/logo.png', width: 855, height: 586, alt: 'Beta Works' }],
+    },
+    twitter: { card: 'summary_large_image', title, description },
+  }
+}
+
+export type Faq = { q: string; a: string }
+
 export type Service = {
-  id: string
+  slug: string
   name: string
-  summary: string
-  title: string
-  body: string
-  bullets: string[]
+  /** One line for index rows and links. */
+  short: string
+  metaTitle: string
+  metaDescription: string
+  h1: string
+  intro: string
+  deliverables: string[]
+  uses: { title: string; body: string }[]
+  steps: { title: string; body: string }[]
+  faqs: Faq[]
+  demo?: 'stack' | 'knot' | 'room' | 'pendulum'
+  /** Real client examples for this service. Add { name, url, note } entries as they arrive. */
+  proof: { name: string; url?: string; note: string }[]
 }
 
 export const services: Service[] = [
   {
-    id: 'web',
+    slug: 'web-development',
     name: 'Web Development',
-    summary:
-      'Custom marketing sites, SaaS dashboards and high-performance web apps — built with React, Next.js, and modern design systems.',
-    title: 'Fast, conversion-driven, future-proof websites.',
-    body: 'From marketing sites that rank & convert to complex SaaS products and internal tools — we build with React, Next.js, TypeScript and Tailwind, atop modern CMS layers like Sanity, Contentful or Payload.',
-    bullets: [
-      'Marketing & landing sites',
-      'SaaS platforms & dashboards',
-      'Headless CMS integrations',
-      'Progressive web apps (PWA)',
+    short: 'Fast marketing sites, web apps and dashboards built on React and Next.js.',
+    metaTitle: 'Web Development Services | Next.js & React Websites | Beta Works',
+    metaDescription:
+      'Custom website and web app development with React and Next.js. Fast on phones, built to rank on Google and easy to update. Get a quote from Beta Works.',
+    h1: 'Web development that loads fast and ranks',
+    intro:
+      'We design and build marketing sites, web apps and dashboards with React, Next.js and TypeScript. Every build is tuned for phones first, measured against Core Web Vitals and structured so search engines can read it.',
+    deliverables: [
+      'Marketing and landing sites',
+      'SaaS platforms and dashboards',
+      'Headless CMS setup (Sanity, Contentful, Payload)',
+      'Progressive web apps',
       'Core Web Vitals optimisation',
-      'Internationalisation & SEO',
+      'On-page SEO and multi-language support',
+    ],
+    uses: [
+      {
+        title: 'Company and product sites',
+        body: 'A site that explains what you do in seconds, loads quickly on a phone connection and turns visits into enquiries.',
+      },
+      {
+        title: 'Web apps and portals',
+        body: 'Customer portals, booking systems and internal tools with logins, roles and real data behind them.',
+      },
+      {
+        title: 'Rebuilds of slow sites',
+        body: 'Moving an ageing WordPress or template site onto a modern stack without losing its search rankings.',
+      },
+    ],
+    steps: [
+      { title: 'Scope', body: 'We agree the pages, features and goals, then send a fixed quote and timeline.' },
+      { title: 'Design', body: 'You review real page designs on phone and desktop before any code is written.' },
+      { title: 'Build', body: 'Weekly demos on a private link so you watch the site come together.' },
+      { title: 'Launch', body: 'We deploy, set up analytics and Search Console, and hand over full access.' },
+    ],
+    faqs: [
+      {
+        q: 'How long does a website take to build?',
+        a: 'It depends on the number of pages and features. A focused marketing site is usually a matter of weeks; a web app with accounts and data takes longer. You get a timeline with your quote.',
+      },
+      {
+        q: 'Will I be able to update the site myself?',
+        a: 'Yes. We connect a content management system so your team can edit pages, posts and images without a developer.',
+      },
+      {
+        q: 'Do you handle hosting and domains?',
+        a: 'We set up hosting and connect your domain as part of launch. The accounts are in your name, so you stay in control.',
+      },
+    ],
+    demo: 'stack',
+    proof: [
+      { name: 'Hissedari', url: 'https://hissedari.com/', note: 'Property discovery site with a clear path to enquiry.' },
+      { name: 'My A Wellbeing', url: 'https://myawellbeing.com/', note: 'Wellbeing platform site built for clarity and trust.' },
     ],
   },
   {
-    id: 'mobile',
-    name: 'Mobile Development',
-    summary: 'Native iOS & Android + cross-platform apps with Flutter and React Native.',
-    title: 'Native-feel apps for iOS & Android.',
-    body: 'Cross-platform speed with native polish. Flutter, React Native, Swift and Kotlin — shipped to the App Store and Play Store, hardened with CI/CD and crash-free reporting.',
-    bullets: [
-      'iOS & Android native',
-      'Flutter & React Native',
-      'App Store & Play submissions',
-      'Offline-first architecture',
-      'Push notifications & analytics',
-      'Performance & crash monitoring',
+    slug: '3d-animated-websites',
+    name: '3D Animated Websites',
+    short: 'Interactive 3D and scroll-driven animation that still loads fast on a phone.',
+    metaTitle: '3D Animated Website Design & Development | Beta Works',
+    metaDescription:
+      'Modern 3D animated websites with WebGL, Three.js and scroll-driven motion. Built to stay fast on mobile and readable by search engines. Request a quote.',
+    h1: '3D animated websites that move with the visitor',
+    intro:
+      'We build websites where products rotate, scenes respond to scroll and pages feel alive, using WebGL and Three.js. The 3D is real, rendered in the browser, and engineered so it does not slow the page down on a phone.',
+    deliverables: [
+      'Interactive WebGL scenes with Three.js',
+      'Scroll-driven storytelling and page transitions',
+      '3D product viewers and configurators',
+      '3D model preparation and optimisation',
+      'Fallbacks for older phones and reduced-motion settings',
+      'Performance budgets and load testing',
     ],
+    uses: [
+      {
+        title: 'Product launches',
+        body: 'Let visitors spin, open and explore a product instead of scrolling past flat photos.',
+      },
+      {
+        title: 'Brand and portfolio sites',
+        body: 'A memorable first screen that shows what you do before a word is read.',
+      },
+      {
+        title: 'Explaining how something works',
+        body: 'Animated breakdowns of machines, processes or software that a paragraph cannot explain.',
+      },
+    ],
+    steps: [
+      { title: 'Concept', body: 'We storyboard the key moments and agree what moves, when, and why.' },
+      { title: 'Model', body: 'We create or optimise the 3D assets so they stay small and sharp.' },
+      { title: 'Build', body: 'The scene is wired to scroll and touch, then tested on real mid-range phones.' },
+      { title: 'Tune', body: 'We measure load time and frame rate, and trim until it is smooth.' },
+    ],
+    faqs: [
+      {
+        q: 'Will a 3D website be slow on mobile?',
+        a: 'Not if it is built properly. We load 3D only when it is needed, keep models small, pause animation off screen and provide a lighter version for older devices.',
+      },
+      {
+        q: 'Can search engines read a 3D website?',
+        a: 'Yes. All headings and copy are normal HTML that search engines read; the 3D sits alongside it as an enhancement.',
+      },
+      {
+        q: 'Do I need to supply 3D models?',
+        a: 'No. We can model from photos, drawings or CAD files, or optimise models you already have.',
+      },
+    ],
+    demo: 'knot',
+    proof: [],
   },
   {
-    id: 'shopify',
-    name: 'Shopify Development',
-    summary: 'Conversion-focused storefronts, custom themes & headless commerce.',
-    title: 'Storefronts that make shoppers pull out their wallets.',
-    body: 'Custom Shopify 2.0 themes, Hydrogen & Oxygen headless builds, app development and CRO audits. We make beautiful stores that load in under a second and convert like crazy.',
-    bullets: [
+    slug: '3d-virtual-tours',
+    name: '3D Virtual Tours',
+    short: 'Walk-through tours of properties, showrooms and venues that open in any browser.',
+    metaTitle: '3D Virtual Tours for Real Estate, Hotels & Showrooms | Beta Works',
+    metaDescription:
+      '360° and 3D virtual tours for real estate, hotels, showrooms and campuses. Open in any browser, no app needed. Get a quote from Beta Works.',
+    h1: '3D virtual tours that let buyers walk in from anywhere',
+    intro:
+      'We build virtual tours that open straight from a link: no app, no headset. Visitors look around, move between rooms and tap hotspots for details, whether the space is already built or still on the drawing board.',
+    deliverables: [
+      '360° photo tours of existing spaces',
+      'Fully 3D tours of unbuilt projects from plans',
+      'Hotspots with details, pricing and enquiry buttons',
+      'Floor-plan navigation between rooms',
+      'Embeds for your website and listings',
+      'Sharing links for WhatsApp and social media',
+    ],
+    uses: [
+      {
+        title: 'Real estate and developers',
+        body: 'Show apartments, plots and off-plan projects to overseas buyers who cannot visit in person.',
+      },
+      {
+        title: 'Hotels, venues and restaurants',
+        body: 'Let guests see the room or hall before they book.',
+      },
+      {
+        title: 'Showrooms and campuses',
+        body: 'Give visitors a guided look at a factory, store, school or university without the trip.',
+      },
+    ],
+    steps: [
+      { title: 'Capture or model', body: 'We photograph the space in 360°, or build it in 3D from your drawings.' },
+      { title: 'Assemble', body: 'Rooms are linked together with navigation, a floor plan and hotspots.' },
+      { title: 'Brand', body: 'Your logo, colours and enquiry buttons are added to the tour.' },
+      { title: 'Publish', body: 'You get a link and an embed code that work on phone, tablet and desktop.' },
+    ],
+    faqs: [
+      {
+        q: 'Does the viewer need an app or VR headset?',
+        a: 'No. The tour opens in the normal browser on a phone or computer. It can also be viewed in a headset if you want that.',
+      },
+      {
+        q: 'Can you make a tour of a building that is not built yet?',
+        a: 'Yes. We model the space in 3D from architectural plans and renders, so buyers can walk through before construction finishes.',
+      },
+      {
+        q: 'Can I add the tour to my existing website?',
+        a: 'Yes. You get an embed code that drops into any website or property listing, plus a direct link for sharing.',
+      },
+    ],
+    demo: 'room',
+    proof: [],
+  },
+  {
+    slug: 'ecommerce-development',
+    name: 'E-commerce Development',
+    short: 'Shopify and custom online stores designed to turn browsers into buyers.',
+    metaTitle: 'E-commerce Website Development | Shopify & Custom Stores | Beta Works',
+    metaDescription:
+      'E-commerce development on Shopify and custom stacks: fast storefronts, smooth checkout, local and international payments. Get a quote from Beta Works.',
+    h1: 'E-commerce stores built to sell',
+    intro:
+      'We build online stores on Shopify and custom stacks: custom themes, headless storefronts, payment and courier integrations. The focus is a store that loads quickly, is easy to shop on a phone and is simple for your team to run.',
+    deliverables: [
       'Custom Shopify 2.0 themes',
-      'Hydrogen / Oxygen headless',
-      'Shopify app development',
-      'Migrations (WooCommerce, Magento)',
+      'Headless storefronts (Hydrogen, Next.js)',
+      'Payment gateway and courier integrations',
+      'Migrations from WooCommerce and Magento',
       'Conversion-rate optimisation',
-      'Email & retention (Klaviyo)',
+      'Email and retention flows (Klaviyo)',
+    ],
+    uses: [
+      {
+        title: 'New brands going online',
+        body: 'A complete store with catalogue, checkout, shipping rules and order emails, ready to take its first order.',
+      },
+      {
+        title: 'Stores that have outgrown a template',
+        body: 'A custom theme that fits your brand and removes the friction that is costing you sales.',
+      },
+      {
+        title: 'Moving platforms',
+        body: 'Shifting products, customers and order history to Shopify while keeping your search rankings.',
+      },
+    ],
+    steps: [
+      { title: 'Plan', body: 'We map the catalogue, payment methods, shipping and the tools you already use.' },
+      { title: 'Design', body: 'Product, collection and checkout pages are designed for thumbs first.' },
+      { title: 'Build', body: 'Theme, integrations and data migration, tested with real orders.' },
+      { title: 'Grow', body: 'After launch we track where shoppers drop off and fix it.' },
+    ],
+    faqs: [
+      {
+        q: 'Should I use Shopify or a custom store?',
+        a: 'Shopify suits most stores: it is quick to launch and easy to run. A custom or headless build makes sense when you need unusual features or full control. We will recommend one after hearing how you sell.',
+      },
+      {
+        q: 'Can you connect local payment methods and couriers?',
+        a: 'Yes. We integrate the payment gateways and courier services available in your market, including cash on delivery where it is offered.',
+      },
+      {
+        q: 'Can you move my existing store without losing products or rankings?',
+        a: 'Yes. We migrate products, customers and orders, and set up redirects so existing links and search rankings carry over.',
+      },
+    ],
+    proof: [
+      { name: 'Orient Lighting', url: 'https://orientlighting.com.pk/', note: 'Lighting brand storefront with catalogue and collections.' },
+      { name: 'LemonTree + Co.', url: 'https://lemontreeandco.com/', note: 'Canadian home and lifestyle store on Shopify.' },
     ],
   },
   {
-    id: 'automation',
-    name: 'Automation & Ops',
-    summary: 'n8n, Zapier, Make & custom pipelines that quietly run your business 24/7.',
-    title: 'Run your business on autopilot.',
-    body: 'We map your workflows, eliminate the busywork and connect your tools into one intelligent system. n8n, Make, Zapier, Pipedream — or custom pipelines engineered from scratch.',
-    bullets: [
-      'n8n, Make & Zapier pipelines',
-      'CRM & marketing automation',
-      'Data enrichment & scraping',
-      'Internal tools & Retool dashboards',
-      'Slack / Discord / WhatsApp bots',
-      'ETL & data warehousing',
+    slug: 'simulation-based-learning',
+    name: 'Simulation-Based Learning',
+    short: 'Interactive simulations that let students and staff learn by doing.',
+    metaTitle: 'Simulation-Based Learning Development | Interactive Training | Beta Works',
+    metaDescription:
+      'Custom interactive simulations for schools, universities and workplace training. Learners change the inputs and see the result. Request a quote from Beta Works.',
+    h1: 'Simulation-based learning: teach it by letting them try it',
+    intro:
+      'We build interactive simulations for education and training. Instead of reading about a concept, learners change the inputs and watch what happens, in the browser, on any device. Try the pendulum below: it is a small example of the idea.',
+    deliverables: [
+      'Science, maths and engineering simulations',
+      'Workplace and safety training scenarios',
+      'Virtual labs that run in the browser',
+      'Scoring, progress tracking and reports',
+      'LMS integration (SCORM, xAPI)',
+      'Works on phones, tablets and low-cost laptops',
     ],
+    uses: [
+      {
+        title: 'Schools and universities',
+        body: 'Virtual labs for experiments that are too costly, slow or risky to run for every student.',
+      },
+      {
+        title: 'Workplace training',
+        body: 'Practice a procedure, a machine or a difficult conversation safely before doing it for real.',
+      },
+      {
+        title: 'EdTech products',
+        body: 'Simulation modules built into your existing learning platform or app.',
+      },
+    ],
+    steps: [
+      { title: 'Define', body: 'We work with your subject expert to pin down what the learner should be able to do afterwards.' },
+      { title: 'Model', body: 'The underlying rules, formulas or scenario branches are built and checked for accuracy.' },
+      { title: 'Design', body: 'Controls and feedback are designed so the learner can experiment without instructions.' },
+      { title: 'Deliver', body: 'The simulation is deployed to the web or packaged for your LMS.' },
+    ],
+    faqs: [
+      {
+        q: 'What is simulation-based learning?',
+        a: 'It is learning by interacting with a working model of a real system. The learner changes something, sees the effect immediately and builds understanding through trial and feedback.',
+      },
+      {
+        q: 'Does it work with our learning management system?',
+        a: 'Yes. Simulations can be packaged as SCORM or xAPI modules, or embedded by link, so scores and completion flow into your LMS.',
+      },
+      {
+        q: 'Do learners need to install anything?',
+        a: 'No. Simulations run in the browser on phones, tablets and computers.',
+      },
+    ],
+    demo: 'pendulum',
+    proof: [],
   },
   {
-    id: 'design',
-    name: 'Graphic & Brand Design',
-    summary: 'Identity systems, motion, marketing design & pixel-perfect UI.',
-    title: 'Brand systems that punch above their weight.',
-    body: 'Identity, design systems, motion, marketing assets and pixel-perfect UI — the visual layer that turns a product into a brand people recommend.',
-    bullets: [
-      'Brand identity & guidelines',
-      'Logo & visual systems',
-      'Marketing & ad creative',
-      'Motion & 3D design',
+    slug: 'mobile-app-development',
+    name: 'Mobile App Development',
+    short: 'iOS and Android apps with Flutter, React Native, Swift and Kotlin.',
+    metaTitle: 'Mobile App Development | iOS, Android & Flutter | Beta Works',
+    metaDescription:
+      'iOS and Android app development with Flutter, React Native, Swift and Kotlin. From first design to App Store and Play Store release. Get a quote.',
+    h1: 'Mobile apps for iOS and Android',
+    intro:
+      'We build cross-platform and native apps with Flutter, React Native, Swift and Kotlin, and take them through App Store and Play Store release. Builds are set up with automated testing and crash reporting from day one.',
+    deliverables: [
+      'iOS and Android native apps',
+      'Flutter and React Native apps',
+      'App Store and Play Store submissions',
+      'Offline-first architecture',
+      'Push notifications and analytics',
+      'Performance and crash monitoring',
+    ],
+    uses: [
+      {
+        title: 'Customer-facing apps',
+        body: 'Ordering, booking, loyalty and account apps your customers keep on their home screen.',
+      },
+      {
+        title: 'Apps for your team',
+        body: 'Field, delivery and inventory apps that work even when the connection drops.',
+      },
+      {
+        title: 'Startup first versions',
+        body: 'A focused first release that proves the idea on both platforms from one codebase.',
+      },
+    ],
+    steps: [
+      { title: 'Scope', body: 'We agree the first release: the few features that matter most.' },
+      { title: 'Prototype', body: 'A clickable prototype you can try on your own phone.' },
+      { title: 'Build', body: 'Test builds delivered to your phone every week.' },
+      { title: 'Release', body: 'We handle store listings, review and launch, then monitor for crashes.' },
+    ],
+    faqs: [
+      {
+        q: 'Should I build native or cross-platform?',
+        a: 'Cross-platform (Flutter or React Native) covers iOS and Android from one codebase and suits most apps. Fully native makes sense for heavy graphics or deep device features. We advise after seeing your requirements.',
+      },
+      {
+        q: 'Do you publish the app to the stores?',
+        a: 'Yes. We prepare the listings and submit to the App Store and Play Store under your own developer accounts.',
+      },
+      {
+        q: 'Do you offer support after launch?',
+        a: 'Yes. We offer ongoing maintenance for updates, new OS versions and new features.',
+      },
+    ],
+    proof: [],
+  },
+  {
+    slug: 'automation',
+    name: 'Automation',
+    short: 'Connect your tools and remove repetitive work with n8n, Make, Zapier and custom pipelines.',
+    metaTitle: 'Business Process Automation | n8n, Make & Zapier | Beta Works',
+    metaDescription:
+      'Business automation with n8n, Make, Zapier and custom pipelines. Connect your CRM, forms, WhatsApp and spreadsheets so routine work runs itself.',
+    h1: 'Automation that takes the busywork off your team',
+    intro:
+      'We map how work moves through your business, then connect your tools so routine steps happen on their own. We use n8n, Make, Zapier and Pipedream, or write custom pipelines when off-the-shelf tools are not enough.',
+    deliverables: [
+      'n8n, Make and Zapier workflows',
+      'CRM and marketing automation',
+      'Data enrichment and scraping',
+      'Internal tools and dashboards',
+      'Slack, Discord and WhatsApp bots',
+      'ETL and data warehousing',
+    ],
+    uses: [
+      {
+        title: 'Lead handling',
+        body: 'Every enquiry is logged in your CRM, assigned and answered within minutes, automatically.',
+      },
+      {
+        title: 'Orders and operations',
+        body: 'Orders, invoices, stock and courier bookings kept in sync without copy and paste.',
+      },
+      {
+        title: 'Reporting',
+        body: 'Numbers pulled from every tool into one dashboard that updates itself.',
+      },
+    ],
+    steps: [
+      { title: 'Map', body: 'We document the current process and find the steps that waste the most time.' },
+      { title: 'Build', body: 'Workflows are built and tested against real data.' },
+      { title: 'Monitor', body: 'Alerts tell us and you if any step fails.' },
+      { title: 'Hand over', body: 'You get documentation and access, so nothing is a black box.' },
+    ],
+    faqs: [
+      {
+        q: 'Which tools can you connect?',
+        a: 'Almost anything with an API or export: CRMs, spreadsheets, forms, email, WhatsApp, accounting, e-commerce and custom databases.',
+      },
+      {
+        q: 'What happens if an automation breaks?',
+        a: 'Every workflow has error alerts and logging. On a maintenance plan we fix failures as they happen.',
+      },
+      {
+        q: 'Do we own the workflows?',
+        a: 'Yes. They run in your accounts and you receive full documentation.',
+      },
+    ],
+    proof: [],
+  },
+  {
+    slug: 'brand-design',
+    name: 'Brand & Graphic Design',
+    short: 'Logos, identity systems, marketing design and interface design.',
+    metaTitle: 'Brand Identity & Graphic Design Services | Beta Works',
+    metaDescription:
+      'Brand identity, logo design, marketing creative, motion and UI/UX design. A consistent look across your website, app and print. Get a quote from Beta Works.',
+    h1: 'Brand and graphic design that holds together everywhere',
+    intro:
+      'We design identities, design systems, marketing assets and interfaces: the visual layer that makes a business recognisable across its website, app, social media and print.',
+    deliverables: [
+      'Brand identity and guidelines',
+      'Logo and visual systems',
+      'Marketing and ad creative',
+      'Motion and 3D design',
       'UI / UX design systems',
-      'Pitch decks & print',
+      'Pitch decks and print',
     ],
+    uses: [
+      {
+        title: 'New businesses',
+        body: 'A name, logo, colours and type that look established from the first day.',
+      },
+      {
+        title: 'Rebrands',
+        body: 'Refreshing a dated identity while keeping what customers already recognise.',
+      },
+      {
+        title: 'Product interfaces',
+        body: 'App and website designs built as a system your developers can reuse.',
+      },
+    ],
+    steps: [
+      { title: 'Discover', body: 'We learn who you serve, who you compete with and how you want to be seen.' },
+      { title: 'Explore', body: 'You choose between distinct directions, not minor variations.' },
+      { title: 'Refine', body: 'The chosen direction is developed into a full system.' },
+      { title: 'Deliver', body: 'Final files, guidelines and templates your team can use straight away.' },
+    ],
+    faqs: [
+      {
+        q: 'What do I receive at the end?',
+        a: 'Logo files in every format, a colour and type system, usage guidelines and any templates agreed in the scope.',
+      },
+      {
+        q: 'Can you design only a logo?',
+        a: 'Yes, though a logo works best as part of a small identity system. We can scope either.',
+      },
+      {
+        q: 'Do you also build what you design?',
+        a: 'Yes. The same team designs and develops, so nothing is lost between design and code.',
+      },
+    ],
+    proof: [],
   },
 ]
 
-export const faqs = [
+export const faqs: Faq[] = [
   {
     q: 'How fast can we start?',
     a: 'Most projects kick off within one week. Once the scope is agreed, we slot in a senior squad (designer, engineer, PM) and hold a discovery sprint in the first 3–5 days.',
   },
   {
     q: 'Do you work fixed-price or retainer?',
-    a: 'Both. Fixed-scope launches are priced per project; ongoing product work and growth engineering run on monthly retainers starting at $6k.',
+    a: 'Both. Fixed-scope launches are priced per project; ongoing product work and growth engineering run on monthly retainers.',
   },
   {
-    q: 'Which tools & stacks do you use?',
-    a: 'Next.js, React, TypeScript, Tailwind, Node, Flutter, Swift, Shopify Hydrogen, Postgres, Supabase, AWS, Vercel, n8n and more. We pick the right stack for your problem.',
+    q: 'Which tools and stacks do you use?',
+    a: 'Next.js, React, TypeScript, Tailwind, Node, Three.js, Flutter, Swift, Shopify Hydrogen, Postgres, Supabase, AWS, Vercel, n8n and more. We pick the right stack for your problem.',
   },
   {
-    q: 'Who owns the code & IP?',
-    a: 'You do. On day one, all code, design files and credentials are yours — transferred on delivery with zero lock-in.',
+    q: 'Who owns the code and IP?',
+    a: 'You do. All code, design files and credentials are yours, transferred on delivery with zero lock-in.',
   },
   {
     q: 'Do you sign NDAs?',
-    a: 'Yes. Send yours before the first call or use ours. We have shipped under strict NDAs for enterprise and stealth startups.',
+    a: 'Yes. Send yours before the first call or use ours.',
+  },
+  {
+    q: 'Do you work with clients outside Pakistan?',
+    a: 'Yes. We work remotely with clients in Pakistan and overseas, and schedule calls around your time zone.',
+  },
+  {
+    q: 'How do I get a price?',
+    a: 'Fill in the quotation form with what you need, your budget range and timeline. We reply within 24 hours on working days with a plan and a rough quote.',
   },
 ]
 
-export type PortfolioProject = {
-  slug: string
-  name: string
-  tag: string
-  description: string
-  url?: string
-}
+export type Project = { slug: string; name: string; tag: string; description: string; url?: string }
 
-export const projects: PortfolioProject[] = [
+export const projects: Project[] = [
   {
     slug: 'orient-lighting',
     name: 'Orient Lighting',
     tag: 'E-commerce · Brand',
     description:
-      'Premium lighting brand storefront for Pakistan’s Orient Lighting — product catalog, collections and contact-led commerce.',
+      'Lighting brand storefront for Pakistan’s Orient Lighting: product catalogue, collections and contact-led commerce.',
     url: 'https://orientlighting.com.pk/',
   },
   {
     slug: 'hissedari',
     name: 'Hissedari',
     tag: 'Web · Real estate',
-    description:
-      'Property discovery experience connecting people to their dream home — clean marketing site with a clear conversion path.',
+    description: 'Property discovery experience with a clean marketing site and a clear path to enquiry.',
     url: 'https://hissedari.com/',
   },
   {
     slug: 'simulations',
     name: 'Simulations',
-    tag: 'Product · Web',
-    description:
-      'Interactive simulation product built for learning and exploration — focused UX, performance and clarity over decoration.',
+    tag: 'Product · Learning',
+    description: 'Interactive simulation product built for learning and exploration.',
   },
   {
     slug: 'sarmaya',
     name: 'Sarmaya',
     tag: 'Web app',
-    description:
-      'Modern web application experience with a sharp product UI and a fast, conversion-minded frontend.',
+    description: 'Web application with a sharp product interface and a fast frontend.',
     url: 'https://sarmaya-amber.vercel.app/',
   },
   {
     slug: 'code4-security',
     name: 'Code4 Security',
     tag: 'Web · Security',
-    description:
-      'Security-focused marketing and product site — clear messaging for a technical audience.',
+    description: 'Security-focused marketing and product site with clear messaging for a technical audience.',
     url: 'https://code4-security.vercel.app/',
   },
   {
     slug: 'my-a-wellbeing',
     name: 'My A Wellbeing',
     tag: 'Health · Web',
-    description:
-      'Wellbeing platform site focused on clarity, trust and an approachable digital health experience.',
+    description: 'Wellbeing platform site focused on clarity, trust and an approachable digital health experience.',
     url: 'https://myawellbeing.com/',
   },
   {
     slug: 'lemontree-and-co',
     name: 'LemonTree + Co.',
     tag: 'Shopify · Lifestyle',
-    description:
-      'Curated Canadian home & lifestyle e-commerce — “simple . casual . living.” Full catalog, editorial collections, loyalty and trade program.',
+    description: 'Canadian home and lifestyle store with a full catalogue, editorial collections, loyalty and trade program.',
     url: 'https://lemontreeandco.com/',
   },
   {
     slug: 'orasure',
     name: 'OraSure Technologies',
     tag: 'Corporate · Healthcare',
-    description:
-      'Global diagnostics company site — non-invasive testing, product portfolio and corporate storytelling for healthcare and investors.',
+    description: 'Global diagnostics company site covering its product portfolio and corporate story.',
     url: 'https://orasure.com/',
+  },
+]
+
+export const processSteps = [
+  {
+    title: 'Discover',
+    body: 'We audit the business, users and constraints. You leave session one with clarity, not a slide deck.',
+    when: 'Week 1',
+  },
+  {
+    title: 'Design',
+    body: 'High-fidelity prototypes, brand and systems, validated with real users before a line of code is written.',
+    when: 'Weeks 2–3',
+  },
+  {
+    title: 'Build',
+    body: 'Weekly demos and a direct line to the team. You watch the product come together, not wait for a reveal.',
+    when: 'Weeks 3–8',
+  },
+  {
+    title: 'Launch',
+    body: 'Deploy, analyse, iterate. We stay with you after launch to measure what matters.',
+    when: 'Ongoing',
   },
 ]

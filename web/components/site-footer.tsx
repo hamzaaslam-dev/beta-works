@@ -2,80 +2,80 @@ import Link from 'next/link'
 import { BrandLogo } from '@/components/brand-logo'
 import { site, services } from '@/lib/content'
 
+const studio = [
+  ['Work', '/work'],
+  ['About', '/about'],
+  ['FAQ', '/faq'],
+  ['Get a quote', '/quote'],
+  ['Contact', '/contact'],
+  ['Web development in Pakistan', '/web-development-company-pakistan'],
+]
+
 export function SiteFooter() {
-  const year = new Date().getFullYear()
-
+  const link = 'inline-flex min-h-10 items-center text-steel transition-colors hover:text-chrome'
   return (
-    <footer className="border-t border-white/10 bg-[#030712] text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-4 md:px-6">
-        <div className="md:col-span-1">
-          <BrandLogo variant="stacked" size="md" />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">{site.tagline}</p>
-        </div>
-
+    <footer className="border-t border-line pb-24 md:pb-0">
+      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
-          <h4 className="mb-4 text-xs tracking-[0.16em] text-slate-500 uppercase">Services</h4>
-          <ul className="space-y-2 text-sm">
+          <BrandLogo className="h-9 w-auto" />
+          <p className="mt-5 max-w-xs text-[0.95rem] text-dim">{site.tagline}</p>
+        </div>
+        <nav aria-label="Services">
+          <h2 className="mb-2 text-sm font-semibold text-chrome">Services</h2>
+          <ul>
             {services.map((s) => (
-              <li key={s.id}>
-                <Link href={`/services#${s.id}`} className="transition-colors hover:text-white">
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className={link}>
                   {s.name}
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div>
-          <h4 className="mb-4 text-xs tracking-[0.16em] text-slate-500 uppercase">Studio</h4>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <Link href="/about" className="transition-colors hover:text-white">
-                About
-              </Link>
-            </li>
-            <li>
-              <Link href="/work" className="transition-colors hover:text-white">
-                Work
-              </Link>
-            </li>
-            <li>
-              <Link href="/contact" className="transition-colors hover:text-white">
-                Contact
-              </Link>
-            </li>
+        </nav>
+        <nav aria-label="Studio">
+          <h2 className="mb-2 text-sm font-semibold text-chrome">Studio</h2>
+          <ul>
+            {studio.map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className={link}>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
-        </div>
-
+        </nav>
         <div>
-          <h4 className="mb-4 text-xs tracking-[0.16em] text-slate-500 uppercase">Contact</h4>
-          <ul className="space-y-2 text-sm">
+          <h2 className="mb-2 text-sm font-semibold text-chrome">Contact</h2>
+          <ul>
             <li>
-              <a href={`mailto:${site.email}`} className="transition-colors hover:text-white">
+              <a href={`mailto:${site.email}`} className={link}>
                 {site.email}
               </a>
             </li>
             <li>
-              <a href={site.phoneHref} className="transition-colors hover:text-white">
+              <a href={site.phoneHref} className={link}>
                 {site.phone}
               </a>
             </li>
-            <li>{site.location}</li>
+            <li>
+              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className={link}>
+                LinkedIn
+              </a>
+            </li>
+            <li className="mt-2 text-[0.95rem] text-dim">{site.location}</li>
           </ul>
         </div>
       </div>
-
-      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 border-t border-white/10 px-4 py-6 text-sm text-slate-500 sm:flex-row sm:items-center md:px-6">
-        <span>© {year} Beta Works. All rights reserved.</span>
-        <a
-          href={site.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-white"
-          aria-label="Beta Works on LinkedIn"
-        >
-          LinkedIn
-        </a>
+      <div className="wrap flex flex-col gap-2 border-t border-line py-6 text-sm text-dim sm:flex-row sm:justify-between">
+        <span>© {new Date().getFullYear()} Beta Works. All rights reserved.</span>
+        <span className="flex gap-5">
+          <Link href="/privacy" className="hover:text-chrome">
+            Privacy
+          </Link>
+          <Link href="/terms" className="hover:text-chrome">
+            Terms
+          </Link>
+        </span>
       </div>
     </footer>
   )

@@ -1,62 +1,70 @@
-import type { Metadata } from 'next'
-import { Archivo, Inter, IBM_Plex_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Archivo } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { JsonLd } from '@/components/json-ld'
+import { site } from '@/lib/content'
 import './globals.css'
 
 const archivo = Archivo({
-  variable: '--font-heading',
+  variable: '--font-archivo',
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  axes: ['wdth'],
+  display: 'swap',
 })
 
-const inter = Inter({
-  variable: '--font-body',
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-})
-
-const plexMono = IBM_Plex_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-})
+export const viewport: Viewport = {
+  themeColor: '#0b111c',
+  width: 'device-width',
+  initialScale: 1,
+}
 
 export const metadata: Metadata = {
-  title: 'Beta Works — Engineering The Future Of Business',
-  description:
-    'Beta Works is a senior digital studio shipping web, mobile, Shopify, automations and brand experiences.',
+  metadataBase: new URL(site.url),
+  title: 'Beta Works | Web, 3D & E-commerce Development Studio',
+  description: site.tagline,
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/brand/favicon-48.png', sizes: '48x48', type: 'image/png' },
       { url: '/brand/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
     apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180' }],
-    shortcut: ['/favicon.ico'],
-  },
-  openGraph: {
-    title: 'Beta Works — Engineering The Future Of Business',
-    description:
-      'Beta Works is a senior digital studio shipping web, mobile, Shopify, automations and brand experiences.',
-    images: [{ url: '/brand/logo.png', width: 855, height: 586, alt: 'Beta Works' }],
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/brand/icon-512.png`,
+  image: `${site.url}/brand/logo.png`,
+  description: site.tagline,
+  email: site.email,
+  telephone: site.phone,
+  areaServed: ['PK', 'Worldwide'],
+  sameAs: [site.linkedin],
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${archivo.variable} ${inter.variable} ${plexMono.variable} ${inter.className} min-h-svh bg-[#020617] text-slate-100 antialiased`}
-      >
+    <html lang="en">
+      <body className={`${archivo.variable} font-sans antialiased`}>
+        <a
+          href="#main"
+          className="btn btn-volt sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+        >
+          Skip to content
+        </a>
         <SiteHeader />
-        {children}
+        <main id="main" className="pt-16">
+          {children}
+        </main>
         <SiteFooter />
+        <JsonLd data={organization} />
       </body>
     </html>
   )
