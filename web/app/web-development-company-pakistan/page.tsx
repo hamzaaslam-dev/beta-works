@@ -1,4 +1,5 @@
-import { FaqList, PageHero, QuoteClose, ServiceIndex } from '@/components/blocks'
+import { FaqList, PageHero, QuoteClose } from '@/components/blocks'
+import { ServiceList } from '@/components/service-list'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/json-ld'
 import { pageMeta, services } from '@/lib/content'
 import Link from 'next/link'
@@ -64,7 +65,7 @@ export default function PakistanPage() {
       </section>
       <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">Services</h2>
-        <ServiceIndex items={services} />
+        <ServiceList items={services} />
       </section>
       <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">Common questions</h2>

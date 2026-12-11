@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { FaqList, PageHero, QuoteClose } from '@/components/blocks'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/json-ld'
 import { Pendulum } from '@/components/pendulum'
-import { Scene } from '@/components/scene'
+import { ProjectCard } from '@/components/project-card'
 import { pageMeta, services, site } from '@/lib/content'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -18,12 +18,6 @@ export async function generateMetadata({ params }: Props) {
   return s ? pageMeta(s.metaTitle, s.metaDescription, `/services/${s.slug}`) : {}
 }
 
-const demoTitles = {
-  stack: 'Every site is built in layers. Scroll to pull them apart.',
-  knot: 'This is running live in your browser. Scroll and move to turn it.',
-  room: 'Try a tour: drag to look around, tap to move.',
-  pendulum: 'Try a simulation: change the inputs, watch the result.',
-}
 
 export default async function ServicePage({ params }: Props) {
   const { slug } = await params
@@ -31,6 +25,8 @@ export default async function ServicePage({ params }: Props) {
   if (!s) notFound()
   const path = `/services/${s.slug}`
   const others = services.filter((x) => x.slug !== s.slug).slice(0, 4)
+  const featured = s.proof.find((p) => p.image)
+  const rest = s.proof.filter((p) => p !== featured)
 
   return (
     <>
@@ -41,11 +37,24 @@ export default async function ServicePage({ params }: Props) {
         </Link>
       </PageHero>
 
-      {s.demo && (
-        <section className="wrap pb-16 md:pb-24">
-          <h2 className="display h3 mb-5 max-w-[30ch]">{demoTitles[s.demo]}</h2>
+      {featured && (
+        <section className="wrap pb-16 md:pb-28" aria-labelledby="featured-title">
+          <h2 id="featured-title" className="label mb-5">
+            Featured project
+          </h2>
+          <ProjectCard
+            p={{ slug: featured.name, name: featured.name, tag: 'Live site', description: featured.note, url: featured.url, image: featured.image }}
+            priority
+            sizes="(min-width: 1440px) 1360px, 100vw"
+          />
+        </section>
+      )}
+
+      {s.demo === 'pendulum' && (
+        <section className="wrap pb-16 md:pb-28">
+          <h2 className="display h3 mb-5 max-w-[30ch]">Try a simulation: change the inputs, watch the result.</h2>
           <div className="frame">
-            {s.demo === 'pendulum' ? <Pendulum /> : <Scene variant={s.demo} className="aspect-[4/3] md:aspect-[16/8]" />}
+            <Pendulum />
           </div>
         </section>
       )}
@@ -74,12 +83,12 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="volt-field">
+      <section className="bone-field">
         <div className="wrap py-16 md:py-24">
           <h2 className="display h2">How it works</h2>
           <ol className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {s.steps.map((step, i) => (
-              <li key={step.title} className="border-t-2 border-volt-ink pt-4">
+              <li key={step.title} className="rule pt-4">
                 <p className="text-[0.95rem] font-semibold">Step {i + 1}</p>
                 <h3 className="display h3 mt-2">{step.title}</h3>
                 <p className="mt-3 font-medium">{step.body}</p>
@@ -89,40 +98,36 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="wrap py-16 md:py-24">
-        <h2 className="display h2 mb-8">Our work in this area</h2>
-        {s.proof.length ? (
-          <ul>
-            {s.proof.map((p) => (
-              <li key={p.name} className="rule">
-                <a
-                  href={p.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-6 py-5"
-                >
-                  <span>
-                    <span className="display h3 block group-hover:text-volt-hi">{p.name}</span>
-                    <span className="text-dim">{p.note}</span>
-                  </span>
-                  <ArrowUpRight className="h-6 w-6 shrink-0 text-volt" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          // Placeholder until real examples are added to `proof` in lib/content.ts.
-          <p className="rule lead pt-6">
-            Case studies for this service are being added to the site. In the meantime we are glad to walk you through
-            examples on a call.{' '}
-            <Link href="/contact" className="font-semibold text-volt-hi underline hover:text-chrome">
-              Ask for a walkthrough
-            </Link>
-            .
-          </p>
-        )}
-      </section>
+      {(rest.length > 0 || !featured) && (
+        <section className="wrap py-16 md:py-24">
+          <h2 className="display h2 mb-8">{featured ? 'More work in this area' : 'Our work in this area'}</h2>
+          {rest.length ? (
+            <ul>
+              {rest.map((p) => (
+                <li key={p.name} className="rule">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-6 py-5">
+                    <span>
+                      <span className="display h3 block group-hover:text-volt-hi">{p.name}</span>
+                      <span className="text-dim">{p.note}</span>
+                    </span>
+                    <ArrowUpRight className="h-6 w-6 shrink-0 text-volt-hi" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="rule lead pt-6">
+              We are adding case studies for this service. We are glad to walk you through examples on a call.{' '}
+              <Link href="/contact" className="font-semibold text-volt-hi underline hover:text-chrome">
+                Ask for a walkthrough
+              </Link>
+              .
+            </p>
+          )}
+        </section>
+      )}
 
+      <div className="pt-16 md:pt-24" />
       <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">{s.name}: common questions</h2>
         <FaqList faqs={s.faqs} />

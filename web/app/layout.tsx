@@ -1,20 +1,17 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo } from 'next/font/google'
+import { Bricolage_Grotesque, Geist } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { JsonLd } from '@/components/json-ld'
+import { SmoothScroll } from '@/components/smooth-scroll'
 import { site } from '@/lib/content'
 import './globals.css'
 
-const archivo = Archivo({
-  variable: '--font-archivo',
-  subsets: ['latin'],
-  axes: ['wdth'],
-  display: 'swap',
-})
+const display = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], display: 'swap' })
+const body = Geist({ variable: '--font-geist', subsets: ['latin'], display: 'swap' })
 
 export const viewport: Viewport = {
-  themeColor: '#0b111c',
+  themeColor: '#0a0a0c',
   width: 'device-width',
   initialScale: 1,
 }
@@ -52,7 +49,7 @@ const organization = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${archivo.variable} font-sans antialiased`}>
+      <body className={`${display.variable} ${body.variable} font-sans antialiased`}>
         <a
           href="#main"
           className="btn btn-volt sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
@@ -60,10 +57,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main" className="pt-16">
+        <main id="main">
           {children}
         </main>
         <SiteFooter />
+        <SmoothScroll />
         <JsonLd data={organization} />
       </body>
     </html>

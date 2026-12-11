@@ -46,9 +46,9 @@ export type Service = {
   uses: { title: string; body: string }[]
   steps: { title: string; body: string }[]
   faqs: Faq[]
-  demo?: 'stack' | 'knot' | 'room' | 'pendulum'
-  /** Real client examples for this service. Add { name, url, note } entries as they arrive. */
-  proof: { name: string; url?: string; note: string }[]
+  demo?: 'pendulum'
+  /** Real client work for this service. The first entry with an image is shown as the featured project. */
+  proof: { name: string; url?: string; note: string; image?: string }[]
 }
 
 export const services: Service[] = [
@@ -104,8 +104,13 @@ export const services: Service[] = [
         a: 'We set up hosting and connect your domain as part of launch. The accounts are in your name, so you stay in control.',
       },
     ],
-    demo: 'stack',
     proof: [
+      {
+        name: 'Madina Developer',
+        url: 'https://www.madinadevelopers.com.pk/',
+        image: '/work/madina.jpg',
+        note: 'Real estate developer in Lahore: project catalogue, virtual tours, 3D models and WhatsApp enquiries.',
+      },
       { name: 'Hissedari', url: 'https://hissedari.com/', note: 'Property discovery site with a clear path to enquiry.' },
       { name: 'My A Wellbeing', url: 'https://myawellbeing.com/', note: 'Wellbeing platform site built for clarity and trust.' },
     ],
@@ -162,8 +167,14 @@ export const services: Service[] = [
         a: 'No. We can model from photos, drawings or CAD files, or optimise models you already have.',
       },
     ],
-    demo: 'knot',
-    proof: [],
+    proof: [
+      {
+        name: 'Al Safi Group',
+        url: 'https://www.alsafigroupuae.com/',
+        image: '/work/alsafi.jpg',
+        note: 'Kitchens and interiors studio in Dubai: animated intro, floating project gallery and an interactive project map.',
+      },
+    ],
   },
   {
     slug: '3d-virtual-tours',
@@ -217,8 +228,14 @@ export const services: Service[] = [
         a: 'Yes. You get an embed code that drops into any website or property listing, plus a direct link for sharing.',
       },
     ],
-    demo: 'room',
-    proof: [],
+    proof: [
+      {
+        name: 'Podmore Place',
+        url: 'https://podmore-apartment-tour.vercel.app/',
+        image: '/work/podmore.jpg',
+        note: 'Off-plan 3D apartment tour of a two-bedroom unit in Sydney, with day and night lighting and floor-plan navigation.',
+      },
+    ],
   },
   {
     slug: 'ecommerce-development',
@@ -273,8 +290,74 @@ export const services: Service[] = [
       },
     ],
     proof: [
-      { name: 'Orient Lighting', url: 'https://orientlighting.com.pk/', note: 'Lighting brand storefront with catalogue and collections.' },
+      {
+        name: 'Orient Lighting',
+        url: 'https://orientlighting.com.pk/',
+        image: '/work/orient.jpg',
+        note: 'LED lighting store for Pakistan: collections, product comparison, catalogue download and WhatsApp ordering.',
+      },
       { name: 'LemonTree + Co.', url: 'https://lemontreeandco.com/', note: 'Canadian home and lifestyle store on Shopify.' },
+    ],
+  },
+  {
+    slug: 'crm-development',
+    name: 'CRM Development',
+    short: 'Custom CRMs that track every lead from first form to closed sale.',
+    metaTitle: 'Custom CRM Development | Lead Tracking & Sales Pipelines | Beta Works',
+    metaDescription:
+      'Custom CRM development for agencies, real estate and sales teams: lead pipelines, role-based access, WhatsApp and Meta lead ad integration, live dashboards. Get a quote.',
+    h1: 'Custom CRMs built around how your team sells',
+    intro:
+      'Off-the-shelf CRMs make you change how you work. We build CRMs that fit your pipeline: leads arrive from your ads and forms, the right person is alerted in seconds, and every sale is traced back to where it came from.',
+    deliverables: [
+      'Lead pipelines with custom stages',
+      'Meta lead ads, website form and WhatsApp intake',
+      'Role-based seats and permissions',
+      'Live dashboards and ROI by campaign',
+      'Reminders, assignment and follow-up rules',
+      'Data import from spreadsheets and old CRMs',
+    ],
+    uses: [
+      {
+        title: 'Agencies running lead ads',
+        body: 'Every Facebook and Instagram lead reaches a caller in seconds and is tracked until it closes.',
+      },
+      {
+        title: 'Real estate and sales teams',
+        body: 'One place for enquiries, site visits, follow-ups and bookings, so no buyer slips through.',
+      },
+      {
+        title: 'Teams outgrowing spreadsheets',
+        body: 'Move leads out of shared sheets into a system with history, ownership and reports.',
+      },
+    ],
+    steps: [
+      { title: 'Map the pipeline', body: 'We document how a lead moves from first contact to sale, and who touches it.' },
+      { title: 'Design', body: 'Screens for each role are designed and clicked through with your team.' },
+      { title: 'Build', body: 'Integrations, permissions and dashboards are built and tested with real leads.' },
+      { title: 'Roll out', body: 'Data is imported, your team is trained and we stay on hand for the first weeks.' },
+    ],
+    faqs: [
+      {
+        q: 'Why build a custom CRM instead of using an existing one?',
+        a: 'When your pipeline, roles or integrations do not fit a standard CRM, a custom build removes the workarounds and monthly per-seat fees. If an existing CRM fits, we will tell you.',
+      },
+      {
+        q: 'Can it connect to Facebook and Instagram lead ads?',
+        a: 'Yes. Leads from Meta lead ads, website forms and WhatsApp can flow straight into the pipeline and alert the right person.',
+      },
+      {
+        q: 'Can different staff see different things?',
+        a: 'Yes. Each role gets its own seat with permissions, so sales, management and admin each see what they need.',
+      },
+    ],
+    proof: [
+      {
+        name: 'Mini CRM',
+        url: 'https://assesment-snowy.vercel.app/',
+        image: '/work/minicrm.jpg',
+        note: 'CRM for agencies running Meta lead ads: five-stage pipeline, role-based seats and ROI per campaign.',
+      },
     ],
   },
   {
@@ -330,7 +413,14 @@ export const services: Service[] = [
       },
     ],
     demo: 'pendulum',
-    proof: [],
+    proof: [
+      {
+        name: 'SimLab',
+        url: 'https://simulations-one.vercel.app/',
+        image: '/work/simlab.jpg',
+        note: '13 interactive science labs for Class 8 students following the Punjab textbook, free to use in the browser.',
+      },
+    ],
   },
   {
     slug: 'mobile-app-development',
@@ -527,29 +617,99 @@ export const faqs: Faq[] = [
   },
 ]
 
-export type Project = { slug: string; name: string; tag: string; description: string; url?: string }
+export type Project = {
+  slug: string
+  name: string
+  tag: string
+  description: string
+  url?: string
+  image?: string
+  /** Service page this project belongs to. */
+  service?: string
+}
 
 export const projects: Project[] = [
   {
+    slug: 'madina-developer',
+    name: 'Madina Developer',
+    tag: 'Real estate · Web',
+    description: 'Lahore property developer site with project catalogue, virtual tours and 3D models.',
+    url: 'https://www.madinadevelopers.com.pk/',
+    image: '/work/madina.jpg',
+    service: 'web-development',
+  },
+  {
     slug: 'orient-lighting',
     name: 'Orient Lighting',
-    tag: 'E-commerce · Brand',
-    description:
-      'Lighting brand storefront for Pakistan’s Orient Lighting: product catalogue, collections and contact-led commerce.',
+    tag: 'E-commerce',
+    description: 'LED lighting store for Pakistan with collections, comparison and WhatsApp ordering.',
     url: 'https://orientlighting.com.pk/',
+    image: '/work/orient.jpg',
+    service: 'ecommerce-development',
+  },
+  {
+    slug: 'al-safi-group',
+    name: 'Al Safi Group',
+    tag: '3D animated website',
+    description: 'Dubai kitchens and interiors studio with an animated intro and floating project gallery.',
+    url: 'https://www.alsafigroupuae.com/',
+    image: '/work/alsafi.jpg',
+    service: '3d-animated-websites',
+  },
+  {
+    slug: 'podmore-place',
+    name: 'Podmore Place',
+    tag: '3D virtual tour',
+    description: 'Off-plan apartment you can walk through in the browser, day or night.',
+    url: 'https://podmore-apartment-tour.vercel.app/',
+    image: '/work/podmore.jpg',
+    service: '3d-virtual-tours',
+  },
+  {
+    slug: 'simlab',
+    name: 'SimLab',
+    tag: 'Simulation-based learning',
+    description: '13 interactive science labs for Class 8 students, following the Punjab textbook.',
+    url: 'https://simulations-one.vercel.app/',
+    image: '/work/simlab.jpg',
+    service: 'simulation-based-learning',
+  },
+  {
+    slug: 'mini-crm',
+    name: 'Mini CRM',
+    tag: 'CRM',
+    description: 'Lead pipeline for agencies running Meta lead ads, with seats per role and ROI by campaign.',
+    url: 'https://assesment-snowy.vercel.app/',
+    image: '/work/minicrm.jpg',
+    service: 'crm-development',
   },
   {
     slug: 'hissedari',
     name: 'Hissedari',
     tag: 'Web · Real estate',
-    description: 'Property discovery experience with a clean marketing site and a clear path to enquiry.',
+    description: 'Property discovery site with a clear path to enquiry.',
     url: 'https://hissedari.com/',
   },
   {
-    slug: 'simulations',
-    name: 'Simulations',
-    tag: 'Product · Learning',
-    description: 'Interactive simulation product built for learning and exploration.',
+    slug: 'lemontree-and-co',
+    name: 'LemonTree + Co.',
+    tag: 'Shopify · Lifestyle',
+    description: 'Canadian home and lifestyle store with editorial collections and a trade program.',
+    url: 'https://lemontreeandco.com/',
+  },
+  {
+    slug: 'orasure',
+    name: 'OraSure Technologies',
+    tag: 'Corporate · Healthcare',
+    description: 'Global diagnostics company site covering its product portfolio and corporate story.',
+    url: 'https://orasure.com/',
+  },
+  {
+    slug: 'my-a-wellbeing',
+    name: 'My A Wellbeing',
+    tag: 'Health · Web',
+    description: 'Wellbeing platform site built for clarity and trust.',
+    url: 'https://myawellbeing.com/',
   },
   {
     slug: 'sarmaya',
@@ -562,29 +722,8 @@ export const projects: Project[] = [
     slug: 'code4-security',
     name: 'Code4 Security',
     tag: 'Web · Security',
-    description: 'Security-focused marketing and product site with clear messaging for a technical audience.',
+    description: 'Security-focused marketing and product site for a technical audience.',
     url: 'https://code4-security.vercel.app/',
-  },
-  {
-    slug: 'my-a-wellbeing',
-    name: 'My A Wellbeing',
-    tag: 'Health · Web',
-    description: 'Wellbeing platform site focused on clarity, trust and an approachable digital health experience.',
-    url: 'https://myawellbeing.com/',
-  },
-  {
-    slug: 'lemontree-and-co',
-    name: 'LemonTree + Co.',
-    tag: 'Shopify · Lifestyle',
-    description: 'Canadian home and lifestyle store with a full catalogue, editorial collections, loyalty and trade program.',
-    url: 'https://lemontreeandco.com/',
-  },
-  {
-    slug: 'orasure',
-    name: 'OraSure Technologies',
-    tag: 'Corporate · Healthcare',
-    description: 'Global diagnostics company site covering its product portfolio and corporate story.',
-    url: 'https://orasure.com/',
   },
 ]
 

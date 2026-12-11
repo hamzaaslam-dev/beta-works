@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import type { Faq, Service } from '@/lib/content'
+import type { Faq } from '@/lib/content'
 import { site } from '@/lib/content'
 
 /** Page opener for inner pages: breadcrumb, h1, lead. */
@@ -17,7 +17,7 @@ export function PageHero({
 }) {
   return (
     <section className="blueprint">
-      <div className="wrap pt-8 pb-14 md:pt-12 md:pb-20">
+      <div className="wrap pt-28 pb-14 md:pt-40 md:pb-24">
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-dim">
           <ol className="flex flex-wrap gap-x-2">
             <li>
@@ -57,29 +57,6 @@ export function PageHero({
   )
 }
 
-/** Services as a spec-sheet index: one tappable row each. */
-export function ServiceIndex({ items }: { items: Service[] }) {
-  return (
-    <ul>
-      {items.map((s) => (
-        <li key={s.slug} className="rule draw">
-          <Link
-            href={`/services/${s.slug}`}
-            className="group grid gap-x-8 gap-y-1 py-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] md:items-center md:py-7"
-          >
-            <span className="display h3 transition-colors group-hover:text-volt-hi">{s.name}</span>
-            <span className="text-dim">{s.short}</span>
-            <ArrowRight
-              className="hidden h-6 w-6 text-volt transition-transform duration-300 ease-out-expo group-hover:translate-x-1.5 md:block"
-              aria-hidden
-            />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export function FaqList({ faqs }: { faqs: Faq[] }) {
   return (
     <div>
@@ -110,9 +87,9 @@ export function QuoteClose({
   service?: string
 }) {
   return (
-    <section className="volt-field">
-      <div className="wrap py-16 md:py-24">
-        <h2 className="display h2 max-w-[20ch]">{title}</h2>
+    <section className="volt-field overflow-hidden">
+      <div className="wrap py-20 md:py-32">
+        <h2 className="display max-w-[16ch] text-[clamp(2.4rem,7.5vw,6rem)] leading-[0.95]">{title}</h2>
         <p className="lead mt-4 font-medium">{body}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href={service ? `/quote?service=${service}` : '/quote'} className="btn btn-ink">
@@ -123,7 +100,7 @@ export function QuoteClose({
             href={`https://wa.me/${site.whatsapp}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn border border-volt-ink/40 hover:border-volt-ink"
+            className="btn border border-white/40 text-white hover:border-white"
           >
             Chat on WhatsApp
             <ArrowUpRight className="h-5 w-5" aria-hidden />

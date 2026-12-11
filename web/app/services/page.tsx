@@ -1,4 +1,5 @@
-import { PageHero, QuoteClose, ServiceIndex } from '@/components/blocks'
+import { PageHero, QuoteClose } from '@/components/blocks'
+import { ServiceList } from '@/components/service-list'
 import { JsonLd, breadcrumbSchema } from '@/components/json-ld'
 import { pageMeta, services } from '@/lib/content'
 
@@ -17,7 +18,7 @@ export default function ServicesPage() {
         lead="Pick the one closest to what you need. Each page explains what you get, how it works and what to expect."
       />
       <section className="wrap pb-16 md:pb-24">
-        <ServiceIndex items={services} />
+        <ServiceList items={services} />
       </section>
       <QuoteClose />
       <JsonLd data={breadcrumbSchema([['Services', '/services']])} />
