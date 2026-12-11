@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, MessageCircle } from 'lucide-react'
 import { services, site } from '@/lib/content'
 
@@ -16,12 +17,16 @@ const budgetOptions = [
 const timeOptions = ['As soon as possible', 'Within 1–2 months', 'Within 3–6 months', 'Flexible']
 
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+// 10–15 digits once spaces, dashes and brackets are stripped: covers 03xx… and +92… numbers.
+const phoneOk = (v: string) => /^\+?\d{10,15}$/.test(v.replace(/[\s\-()]/g, ''))
 
 /** mode "quote" asks the five project questions; "contact" is name, email, message. */
 export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
   const form = useRef<HTMLFormElement>(null)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [sending, setSending] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const router = useRouter()
   const quote = mode === 'quote'
 
   // /quote?service=3d-virtual-tours preselects the service the visitor came from.
@@ -32,6 +37,11 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
     if (match && select instanceof HTMLSelectElement) select.value = match.name
   }, [])
 
+  // Warm the thank-you page so the jump after sending is instant.
+  useEffect(() => {
+    router.prefetch('/thanks')
+  }, [router])
+
   function validate(needEmail: boolean) {
     const data = new FormData(form.current!)
     const get = (k: string) => String(data.get(k) ?? '').trim()
@@ -39,6 +49,7 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
     if (quote && !get('service')) e.service = 'Choose what you need, or pick "Not sure yet".'
     if (get('name').length < 2) e.name = 'Enter your name.'
     if (needEmail && !emailOk(get('email'))) e.email = 'Enter a valid email so we can reply.'
+    if (needEmail && !phoneOk(get('phone'))) e.phone = 'Enter your phone or WhatsApp number, e.g. 0300 1234567.'
     if (!quote && get('message').length < 5) e.message = 'Write a short message.'
     setErrors(e)
     if (Object.keys(e).length) {
@@ -49,9 +60,25 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
     return get
   }
 
-  function onSubmit(ev: React.FormEvent) {
-    if (!validate(true)) return ev.preventDefault()
-    setSending(true) // The browser now posts the form and lands on /thanks.
+  // Sends in the background (no trip through formsubmit.co's pages), then moves to /thanks.
+  async function onSubmit(ev: React.FormEvent) {
+    ev.preventDefault()
+    if (sending || !validate(true)) return
+    setSending(true)
+    setFailed(false)
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form.current!),
+      })
+      const json = await res.json().catch(() => ({}))
+      if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || res.statusText)
+      router.push('/thanks')
+    } catch {
+      setFailed(true)
+      setSending(false)
+    }
   }
 
   function onWhatsApp() {
@@ -60,6 +87,7 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
     const lines = [
       `Hi Beta Works, I'd like a quote.`,
       `Name: ${get('name')}`,
+      get('phone') && `Phone: ${get('phone')}`,
       `Service: ${get('service')}`,
       `Existing website/app: ${get('existing_website')}`,
       `Budget: ${get('budget')}`,
@@ -169,13 +197,20 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
         </label>
       </div>
 
-      {quote && (
-        <label>
-          <span className={label}>
-            Phone or WhatsApp <span className="font-normal text-dim">(optional)</span>
-          </span>
-          <input name="phone" type="tel" inputMode="tel" autoComplete="tel" className="field" />
-        </label>
+      <label>
+        <span className={label}>Phone or WhatsApp number</span>
+        <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="0300 1234567" required className="field" {...aria('phone')} />
+        {err('phone')}
+      </label>
+
+      {failed && (
+        <p role="alert" className="rounded-xl border border-alert/50 px-4 py-3 text-alert">
+          Your message didn&rsquo;t go through. Please try again, or message us on{' '}
+          <a href={`https://wa.me/${site.whatsapp}`} className="font-semibold underline">
+            WhatsApp
+          </a>
+          .
+        </p>
       )}
 
       <div className="grid gap-3 sm:flex">
