@@ -66,7 +66,7 @@ export default function HomePage() {
       <section className="wrap pb-20 md:pb-32">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="display h2">What we build</h2>
-          <p className="max-w-[36ch] text-dim">Nine services, one team. Each has its own page with real work and details.</p>
+          <p className="max-w-[36ch] text-dim">Eight services, one team. Each has its own page with real work and details.</p>
         </div>
         <ServiceList items={services} />
       </section>

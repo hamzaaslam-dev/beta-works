@@ -5,7 +5,7 @@ import { pageMeta, services } from '@/lib/content'
 
 export const metadata = pageMeta(
   'Services | Web, 3D, E-commerce, Apps & Automation | Beta Works',
-  'All Beta Works services: web development, 3D animated websites, 3D virtual tours, e-commerce, simulation-based learning, mobile apps, automation and brand design.',
+  'All Beta Works services: web development, 3D animated websites, 3D virtual tours, e-commerce, CRMs, simulation-based learning, mobile apps and automation.',
   '/services'
 )
 

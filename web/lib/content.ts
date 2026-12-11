@@ -530,60 +530,6 @@ export const services: Service[] = [
     ],
     proof: [],
   },
-  {
-    slug: 'brand-design',
-    name: 'Brand & Graphic Design',
-    short: 'Logos, identity systems, marketing design and interface design.',
-    metaTitle: 'Brand Identity & Graphic Design Services | Beta Works',
-    metaDescription:
-      'Brand identity, logo design, marketing creative, motion and UI/UX design. A consistent look across your website, app and print. Get a quote from Beta Works.',
-    h1: 'Brand and graphic design that holds together everywhere',
-    intro:
-      'We design identities, design systems, marketing assets and interfaces: the visual layer that makes a business recognisable across its website, app, social media and print.',
-    deliverables: [
-      'Brand identity and guidelines',
-      'Logo and visual systems',
-      'Marketing and ad creative',
-      'Motion and 3D design',
-      'UI / UX design systems',
-      'Pitch decks and print',
-    ],
-    uses: [
-      {
-        title: 'New businesses',
-        body: 'A name, logo, colours and type that look established from the first day.',
-      },
-      {
-        title: 'Rebrands',
-        body: 'Refreshing a dated identity while keeping what customers already recognise.',
-      },
-      {
-        title: 'Product interfaces',
-        body: 'App and website designs built as a system your developers can reuse.',
-      },
-    ],
-    steps: [
-      { title: 'Discover', body: 'We learn who you serve, who you compete with and how you want to be seen.' },
-      { title: 'Explore', body: 'You choose between distinct directions, not minor variations.' },
-      { title: 'Refine', body: 'The chosen direction is developed into a full system.' },
-      { title: 'Deliver', body: 'Final files, guidelines and templates your team can use straight away.' },
-    ],
-    faqs: [
-      {
-        q: 'What do I receive at the end?',
-        a: 'Logo files in every format, a colour and type system, usage guidelines and any templates agreed in the scope.',
-      },
-      {
-        q: 'Can you design only a logo?',
-        a: 'Yes, though a logo works best as part of a small identity system. We can scope either.',
-      },
-      {
-        q: 'Do you also build what you design?',
-        a: 'Yes. The same team designs and develops, so nothing is lost between design and code.',
-      },
-    ],
-    proof: [],
-  },
 ]
 
 export const faqs: Faq[] = [
