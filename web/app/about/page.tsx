@@ -37,7 +37,7 @@ export default function AboutPage() {
         <h2 className="display h2">Built by operators, for operators</h2>
         <div className="space-y-5 text-lg">
           <p>
-            We started Beta Works after years of shipping inside fast-growth startups and product teams. We were tired of
+            We started Beta Works after 4 years of shipping inside fast-growth startups and product teams. We were tired of
             watching great ideas die in tickets, committees and six-month timelines.
           </p>
           <p>
