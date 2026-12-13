@@ -4,8 +4,8 @@ import { JsonLd, breadcrumbSchema } from '@/components/json-ld'
 import { pageMeta, site } from '@/lib/content'
 
 export const metadata = pageMeta(
-  'About Beta Works | Web Development Agency in Pakistan',
-  'Beta Works is a web design and development agency in Pakistan building websites, e-commerce stores, 3D experiences and apps for clients worldwide.',
+  'About Beta Works | Software Company in Lahore, Pakistan',
+  'Beta Works is a software and web development company based in Lahore, Pakistan, building websites, e-commerce stores, 3D experiences and apps for clients worldwide.',
   '/about'
 )
 
@@ -89,7 +89,9 @@ export default function AboutPage() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Organization',
+          '@id': `${site.url}/#organization`,
           name: site.name,
+          alternateName: site.alternateName,
           url: site.url,
           employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role, ...(m.image && { image: site.url + m.image }) })),
         }}
