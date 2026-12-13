@@ -5,24 +5,31 @@ import { posts } from '@/lib/posts'
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = [
-    '',
-    '/services',
-    ...services.map((s) => `/services/${s.slug}`),
-    '/work',
-    '/about',
-    '/blog',
-    ...posts.map((p) => `/blog/${p.slug}`),
-    '/quote',
-    '/contact',
-    '/faq',
-    '/web-development-company-pakistan',
-    '/privacy',
-    '/terms',
+  const now = new Date()
+  const pages: { path: string; priority: number; lastModified?: Date }[] = [
+    { path: '', priority: 1 },
+    { path: '/software-company-lahore', priority: 0.9 },
+    { path: '/web-development-company-pakistan', priority: 0.8 },
+    { path: '/services', priority: 0.8 },
+    ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.9 })),
+    { path: '/work', priority: 0.7 },
+    { path: '/about', priority: 0.7 },
+    { path: '/blog', priority: 0.7 },
+    ...posts.map((p) => ({
+      path: `/blog/${p.slug}`,
+      priority: 0.7,
+      lastModified: new Date(p.date),
+    })),
+    { path: '/quote', priority: 0.9 },
+    { path: '/contact', priority: 0.7 },
+    { path: '/faq', priority: 0.6 },
+    { path: '/privacy', priority: 0.3 },
+    { path: '/terms', priority: 0.3 },
   ]
-  return paths.map((p) => ({
-    url: site.url + p,
-    changeFrequency: 'monthly',
-    priority: p === '' ? 1 : p.startsWith('/services/') || p === '/quote' ? 0.9 : 0.6,
+  return pages.map((p) => ({
+    url: site.url + p.path,
+    lastModified: p.lastModified ?? now,
+    changeFrequency: p.path.startsWith('/blog/') ? 'yearly' : 'monthly',
+    priority: p.priority,
   }))
 }

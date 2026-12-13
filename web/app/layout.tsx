@@ -4,7 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { JsonLd } from '@/components/json-ld'
 import { SmoothScroll } from '@/components/smooth-scroll'
-import { site } from '@/lib/content'
+import { services, site } from '@/lib/content'
 import './globals.css'
 
 const display = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], display: 'swap' })
@@ -20,7 +20,46 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: 'Best Web Development Company in Pakistan | Beta Works',
   description: site.tagline,
-  robots: { index: true, follow: true },
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: 'technology',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
+  // Google Search Console: paste the verification code here when available.
+  // verification: { google: 'PASTE_CODE_HERE' },
+  openGraph: {
+    title: 'Best Web Development Company in Pakistan | Beta Works',
+    description: site.tagline,
+    url: '/',
+    siteName: site.name,
+    locale: 'en_PK',
+    type: 'website',
+    images: [
+      {
+        url: '/brand/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Beta Works, software company in Lahore, Pakistan',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Best Web Development Company in Pakistan | Beta Works',
+    description: site.tagline,
+    images: ['/brand/og-image.png'],
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
@@ -36,14 +75,69 @@ const organization = {
   '@type': 'ProfessionalService',
   '@id': `${site.url}/#organization`,
   name: site.name,
+  alternateName: site.alternateName,
   url: site.url,
   logo: `${site.url}/brand/icon-512.png`,
-  image: `${site.url}/brand/logo.png`,
+  image: `${site.url}/brand/og-image.png`,
   description: site.tagline,
   email: site.email,
   telephone: site.phone,
-  areaServed: ['PK', 'Worldwide'],
+  priceRange: '$$',
+  foundingDate: '2026',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: site.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: 31.5204, longitude: 74.3587 },
+  areaServed: [
+    { '@type': 'City', name: 'Lahore' },
+    { '@type': 'Country', name: 'Pakistan' },
+    'Worldwide',
+  ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: site.phone,
+    email: site.email,
+    contactType: 'sales',
+    areaServed: ['PK', 'Worldwide'],
+    availableLanguage: ['en', 'ur'],
+  },
+  knowsAbout: [
+    'Web development',
+    'Software development',
+    'Mobile app development',
+    'E-commerce development',
+    '3D virtual tours',
+    'Real estate software',
+    'CRM development',
+    'Business automation',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Beta Works services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.name,
+        url: `${site.url}/services/${s.slug}`,
+      },
+    })),
+  },
   sameAs: [site.linkedin],
+}
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  name: site.name,
+  alternateName: site.alternateName,
+  url: site.url,
+  inLanguage: 'en-PK',
+  publisher: { '@id': `${site.url}/#organization` },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -63,6 +157,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <SmoothScroll />
         <JsonLd data={organization} />
+        <JsonLd data={website} />
       </body>
     </html>
   )
