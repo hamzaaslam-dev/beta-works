@@ -2,15 +2,19 @@ import type { Metadata } from 'next'
 
 export const site = {
   name: 'Beta Works',
+  alternateName: 'BetaWorks',
   url: 'https://www.beta-works.com',
   email: 'info@beta-works.com',
   phone: '+92 300 6180018',
   phoneHref: 'tel:+923006180018',
   whatsapp: '923006180018',
   linkedin: 'https://www.linkedin.com/company/120904548/',
+  city: 'Lahore',
+  region: 'Punjab',
+  country: 'PK',
   tagline:
-    'A digital studio building websites, 3D experiences, online stores and apps for businesses in Pakistan and worldwide.',
-  location: 'Remote · Pakistan and worldwide',
+    'Beta Works is a software company in Lahore, Pakistan building websites, e-commerce stores, 3D virtual tours, CRMs and mobile apps for businesses in Pakistan and worldwide.',
+  location: 'Lahore, Pakistan · working worldwide',
 } as const
 
 /** One place for per-page title, description, canonical and share tags. */
@@ -19,15 +23,39 @@ export function pageMeta(title: string, description: string, path: string): Meta
     title,
     description,
     alternates: { canonical: path },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
     openGraph: {
       title,
       description,
       url: path,
       siteName: site.name,
+      locale: 'en_PK',
       type: 'website',
-      images: [{ url: '/brand/logo.png', width: 855, height: 586, alt: 'Beta Works' }],
+      images: [
+        {
+          url: '/brand/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: 'Beta Works, software company in Lahore, Pakistan',
+        },
+      ],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/brand/og-image.png'],
+    },
   }
 }
 
@@ -58,7 +86,7 @@ export const services: Service[] = [
     short: 'Fast marketing sites, web apps and dashboards built on React and Next.js.',
     metaTitle: 'Website Development Services in Pakistan | Beta Works',
     metaDescription:
-      'Professional website development in Pakistan for businesses and real estate. Fast, mobile-first sites built to rank on Google. Free quote in PKR or USD.',
+      'Website development company based in Lahore, Pakistan for businesses and real estate. Fast, mobile first sites built to rank on Google. Free quote in PKR or USD.',
     h1: 'Web development that loads fast and ranks',
     intro:
       'We design and build marketing sites, web apps and dashboards with React, Next.js and TypeScript. Every build is tuned for phones first, measured against Core Web Vitals and structured so search engines can read it.',
@@ -535,7 +563,7 @@ export const services: Service[] = [
 export const faqs: Faq[] = [
   {
     q: 'How fast can we start?',
-    a: 'Most projects kick off within one week. Once the scope is agreed, the team that will build it (designer, developer, project lead) starts and hold a discovery sprint in the first 3–5 days.',
+    a: 'Most projects kick off within one week. Once the scope is agreed, the team that will build it (designer, developer, project lead) starts and hold a discovery sprint in the first 3 to 5 days.',
   },
   {
     q: 'Do you work fixed-price or retainer?',
@@ -552,6 +580,10 @@ export const faqs: Faq[] = [
   {
     q: 'Do you sign NDAs?',
     a: 'Yes. Send yours before the first call or use ours.',
+  },
+  {
+    q: 'Where is Beta Works based?',
+    a: 'We are based in Lahore, Pakistan and work with clients across Pakistan and worldwide. Most projects run remotely with calls and WhatsApp, and Lahore clients are welcome to meet the team in person.',
   },
   {
     q: 'Do you work with clients outside Pakistan?',
@@ -682,12 +714,12 @@ export const processSteps = [
   {
     title: 'Design',
     body: 'High-fidelity prototypes, brand and systems, validated with real users before a line of code is written.',
-    when: 'Weeks 2–3',
+    when: 'Weeks 2 to 3',
   },
   {
     title: 'Build',
     body: 'Weekly demos and a direct line to the team. You watch the product come together, not wait for a reveal.',
-    when: 'Weeks 3–8',
+    when: 'Weeks 3 to 8',
   },
   {
     title: 'Launch',
