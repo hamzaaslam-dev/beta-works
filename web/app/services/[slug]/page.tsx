@@ -160,7 +160,11 @@ export default async function ServicePage({ params }: Props) {
           description: s.metaDescription,
           url: site.url + path,
           provider: { '@id': `${site.url}/#organization` },
-          areaServed: ['PK', 'Worldwide'],
+          areaServed: [
+            { '@type': 'City', name: 'Lahore' },
+            { '@type': 'Country', name: 'Pakistan' },
+            'Worldwide',
+          ],
         }}
       />
     </>
