@@ -19,7 +19,7 @@ export default function BlogPage() {
       <section className="wrap pb-16 md:pb-24">
         <Link href={`/blog/${first.slug}`} className="group grid gap-8 md:grid-cols-2 md:items-center md:gap-12">
           <div className="shot reveal-clip">
-            <Image src={first.image} alt="" fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
+            <Image src={first.image} alt={first.title} fill priority sizes="(min-width: 768px) 50vw, 100vw" className="object-cover object-top" />
           </div>
           <div>
             <p className="label">
@@ -36,7 +36,7 @@ export default function BlogPage() {
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group block">
                 <div className="shot reveal-clip">
-                  <Image src={p.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
+                  <Image src={p.image} alt={p.title} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-top" />
                 </div>
                 <p className="label mt-5">
                   {formatDate(p.date)} · {p.readMins} min read
