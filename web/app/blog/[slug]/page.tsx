@@ -38,7 +38,7 @@ export default async function PostPage({ params }: Props) {
       </PageHero>
       <article className="wrap pb-16 md:pb-24">
         <div className="shot mb-12 md:mb-16">
-          <Image src={p.image} alt="" fill priority sizes="(min-width: 1440px) 1360px, 100vw" className="object-cover object-top" />
+          <Image src={p.image} alt={p.title} fill priority sizes="(min-width: 1440px) 1360px, 100vw" className="object-cover object-top" />
         </div>
         <div className="mx-auto max-w-[68ch] space-y-10 text-lg leading-relaxed">
           {p.sections.map((s, i) => (
@@ -88,10 +88,18 @@ export default async function PostPage({ params }: Props) {
           headline: p.title,
           description: p.description,
           datePublished: p.date,
+          dateModified: p.date,
           image: site.url + p.image,
           url: `${site.url}/blog/${p.slug}`,
-          author: { '@type': 'Organization', name: site.name, url: site.url },
-          publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: site.url + '/brand/logo.png' } },
+          mainEntityOfPage: `${site.url}/blog/${p.slug}`,
+          inLanguage: 'en-PK',
+          author: { '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.name, url: site.url },
+          publisher: {
+            '@type': 'Organization',
+            '@id': `${site.url}/#organization`,
+            name: site.name,
+            logo: { '@type': 'ImageObject', url: site.url + '/brand/logo.png' },
+          },
         }}
       />
       <JsonLd data={breadcrumbSchema(crumbs)} />
