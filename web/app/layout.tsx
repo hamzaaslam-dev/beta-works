@@ -4,7 +4,7 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { JsonLd } from '@/components/json-ld'
 import { SmoothScroll } from '@/components/smooth-scroll'
-import { site } from '@/lib/content'
+import { services, site } from '@/lib/content'
 import './globals.css'
 
 const display = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], display: 'swap' })
@@ -44,6 +44,15 @@ const organization = {
   telephone: site.phone,
   areaServed: ['PK', 'Worldwide'],
   sameAs: [site.linkedin],
+  knowsAbout: ['Web development', 'E-commerce development', '3D virtual tours', '3D animated websites', 'CRM development', 'Mobile app development', 'Business automation'],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Beta Works services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, url: `${site.url}/services/${s.slug}` },
+    })),
+  },
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

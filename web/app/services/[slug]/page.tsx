@@ -37,6 +37,12 @@ export default async function ServicePage({ params }: Props) {
         </Link>
       </PageHero>
 
+      <section className="wrap pb-12 md:pb-16" aria-label="Summary">
+        <p className="max-w-[70ch] text-lg text-steel">
+          <strong className="font-semibold text-chrome">{s.name} at Beta Works.</strong> {s.short} We are a studio in Pakistan working with clients worldwide. Quotes are in PKR or USD, and we reply within 24 hours on working days.
+        </p>
+      </section>
+
       {featured && (
         <section className="wrap pb-16 md:pb-28" aria-labelledby="featured-title">
           <h2 id="featured-title" className="label mb-5">

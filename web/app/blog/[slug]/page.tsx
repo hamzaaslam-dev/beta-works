@@ -88,6 +88,7 @@ export default async function PostPage({ params }: Props) {
           headline: p.title,
           description: p.description,
           datePublished: p.date,
+          dateModified: p.date,
           image: site.url + p.image,
           url: `${site.url}/blog/${p.slug}`,
           author: { '@type': 'Organization', name: site.name, url: site.url },
