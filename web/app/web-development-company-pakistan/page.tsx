@@ -68,6 +68,15 @@ export default function PakistanPage() {
         <ServiceList items={services} />
       </section>
       <section className="wrap pb-16 md:pb-24">
+        <p className="lead max-w-[62ch] text-dim">
+          Our team is based in Lahore. If you are looking for a{' '}
+          <Link href="/software-company-lahore" className="text-chrome underline underline-offset-4 hover:text-volt-hi">
+            software company in Lahore
+          </Link>{' '}
+          you can meet in person, start there.
+        </p>
+      </section>
+      <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">Common questions</h2>
         <FaqList faqs={localFaqs} />
       </section>

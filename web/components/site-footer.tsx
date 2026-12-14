@@ -9,6 +9,7 @@ const studio = [
   ['FAQ', '/faq'],
   ['Get a quote', '/quote'],
   ['Contact', '/contact'],
+  ['Software company in Lahore', '/software-company-lahore'],
   ['Web development in Pakistan', '/web-development-company-pakistan'],
 ]
 

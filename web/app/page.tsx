@@ -8,14 +8,14 @@ import { faqs, pageMeta, processSteps, projects, services } from '@/lib/content'
 
 export const metadata = pageMeta(
   'Best Web Development Company in Pakistan | Beta Works',
-  'Beta Works is a web development company in Pakistan building websites, e-commerce stores, 3D virtual tours, 3D animated websites, CRMs and apps. Free quote.',
+  'Beta Works is a software and web development company in Lahore, Pakistan building websites, e-commerce stores, 3D virtual tours, 3D animated websites, CRMs and apps. Free quote.',
   '/'
 )
 
 const featured = projects.filter((p) => p.image)
 const clients = projects.map((p) => p.name)
 const statement =
-  'We are a team of four designers and developers. We build sites that load in a blink on a phone, stores that sell, CRMs that chase every lead, and 3D that makes people stop scrolling.'
+  'We are a team of four designers and developers based in Lahore. We build sites that load in a blink on a phone, stores that sell, CRMs that chase every lead, and 3D that makes people stop scrolling.'
 
 export default function HomePage() {
   return (
@@ -66,7 +66,13 @@ export default function HomePage() {
       <section className="wrap pb-20 md:pb-32">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
           <h2 className="display h2">What we build</h2>
-          <p className="max-w-[36ch] text-dim">Eight services, one team. Each has its own page with real work and details.</p>
+          <p className="max-w-[36ch] text-dim">
+            Eight services, one{' '}
+            <Link href="/software-company-lahore" className="text-chrome underline underline-offset-4 hover:text-volt-hi">
+              software company in Lahore
+            </Link>
+            . Each service has its own page with real work and details.
+          </p>
         </div>
         <ServiceList items={services} />
       </section>

@@ -89,8 +89,8 @@ export function HeroBuild() {
             <span className="sr-only"> websites, online stores, 3D websites, virtual tours, CRMs and simulations</span>
           </h1>
           <p className="lead fade-up mt-6 text-steel md:mt-8" style={{ '--i': 0 } as React.CSSProperties}>
-            A design and development studio for businesses in Pakistan and worldwide. Every project shown here is live
-            and built by us.
+            A software design and development studio based in Lahore, building for businesses in Pakistan and
+            worldwide. Every project shown here is live and built by us.
           </p>
           <div className="fade-up mt-8 flex flex-wrap gap-3" style={{ '--i': 1 } as React.CSSProperties}>
             <Link href="/quote" className="btn btn-volt">
