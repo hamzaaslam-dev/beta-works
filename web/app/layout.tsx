@@ -127,15 +127,6 @@ const organization = {
     })),
   },
   sameAs: [site.linkedin],
-  knowsAbout: ['Web development', 'E-commerce development', '3D virtual tours', '3D animated websites', 'CRM development', 'Mobile app development', 'Business automation'],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Beta Works services',
-    itemListElement: services.map((s) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.name, url: `${site.url}/services/${s.slug}` },
-    })),
-  },
 }
 
 const website = {

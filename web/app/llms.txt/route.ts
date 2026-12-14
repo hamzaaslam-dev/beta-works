@@ -7,7 +7,7 @@ export const dynamic = 'force-static'
 export function GET() {
   const body = `# ${site.name}
 
-> ${site.tagline} Based in Pakistan, serving clients worldwide. Quotes in PKR or USD; we reply within 24 hours on working days.
+> ${site.tagline} Quotes in PKR or USD; we reply within 24 hours on working days.
 
 Beta Works is a four-person web development studio. It builds fast websites, e-commerce stores, 3D animated websites, 3D virtual tours, custom CRMs, simulation-based learning, mobile apps and business automation.
 
