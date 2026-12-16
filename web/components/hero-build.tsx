@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-react'
 
 /** Each step: the word the headline shows, and the real project the browser builds for it. */
 const reel = [
-  { word: 'websites', name: 'Madina Developer', url: 'madinadevelopers.com.pk', image: '/work/madina.jpg', href: '/services/web-development' },
+  { word: 'websites', name: 'Madina Developers', url: 'madinadevelopers.com.pk', image: '/work/madina.jpg', href: '/services/web-development' },
   { word: 'online stores', name: 'Orient Lighting', url: 'orientlighting.com.pk', image: '/work/orient.jpg', href: '/services/ecommerce-development' },
   { word: '3D websites', name: 'Al Safi Group', url: 'alsafigroupuae.com', image: '/work/alsafi.jpg', href: '/services/3d-animated-websites' },
   { word: 'virtual tours', name: 'Podmore Place', url: 'podmore-apartment-tour.vercel.app', image: '/work/podmore.jpg', href: '/services/3d-virtual-tours' },
