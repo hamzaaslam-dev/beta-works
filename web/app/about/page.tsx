@@ -16,6 +16,17 @@ const team = [
   { name: 'Usman Hassan', role: 'Project & Client Manager', image: null },
 ]
 
+const facts = [
+  ['What it is', 'A software and web development studio at beta-works.com, also written BetaWorks.'],
+  ['Where', 'Lahore, Punjab, Pakistan. Clients in Pakistan and worldwide.'],
+  ['Team', 'Four people: two co-founders, a 3D and frontend developer, and a project manager.'],
+  ['What we build', 'Websites, e-commerce stores, 3D animated websites, 3D virtual tours, custom CRMs, simulation-based learning, mobile apps and automation.'],
+  ['Specialist area', 'Websites, 3D virtual tours and CRMs for real estate developers and agencies.'],
+  ['Pricing', 'Quotes in PKR or USD, free and without obligation. We reply within 24 hours on working days.'],
+  ['Not to be confused with', 'Other companies with similar names. Beta Works at beta-works.com is a separate business with no affiliation to them.'],
+  ['Contact', `${site.email}, ${site.phone}`],
+]
+
 const values = [
   ['A small team, on purpose', 'Four people, no account managers in between. The people you talk to are the people building your project.'],
   ['Outcomes over outputs', 'We measure ourselves in your revenue, retention and reduced cost, not hours logged or tickets closed.'],
@@ -45,6 +56,17 @@ export default function AboutPage() {
             scars, not slides. Every decision is tied to business outcomes, shipped in weeks, not quarters.
           </p>
         </div>
+      </section>
+      <section className="wrap pb-16 md:pb-24" aria-labelledby="facts-title">
+        <h2 id="facts-title" className="display h2 mb-8">Beta Works at a glance</h2>
+        <dl>
+          {facts.map(([title, body]) => (
+            <div key={title} className="rule grid gap-x-12 gap-y-2 py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <dt className="font-semibold">{title}</dt>
+              <dd>{body}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
       <section className="wrap pb-16 md:pb-24" aria-labelledby="team-title">
         <h2 id="team-title" className="display h2 mb-10">Meet our team</h2>

@@ -12,6 +12,91 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: 'what-is-a-3d-virtual-tour',
+    title: 'What is a 3D virtual tour?',
+    description:
+      'A 3D virtual tour is an interactive walk-through of a space that opens in a web browser. What it is, how it differs from video, and who uses it.',
+    date: '2026-12-16',
+    readMins: 3,
+    image: '/work/podmore.jpg',
+    service: '3d-virtual-tours',
+    link: ['Real estate web development and 3D tours in Pakistan', '/real-estate-it-services-pakistan'],
+    sections: [
+      {
+        p: [
+          'A 3D virtual tour is an interactive walk-through of a space that a visitor opens in a web browser. They move from room to room, look around in any direction and often click points of interest, with nothing to install.',
+        ],
+      },
+      {
+        h: 'How it differs from a video',
+        p: [
+          'A video shows the route someone else chose. In a tour, the visitor chooses where to go and how long to stay. That control is why tours suit buyers who want to judge a space for themselves.',
+        ],
+      },
+      {
+        h: 'What it is made from',
+        p: [
+          'Some tours are built from 360° photographs of a real space. Others are modelled in 3D from architectural drawings, so they can show a building that does not exist yet. Both open in a normal browser link.',
+        ],
+      },
+      {
+        h: 'Who uses them',
+        list: [
+          'Property developers selling apartments and villas off-plan',
+          'Real estate agencies showing listings to overseas buyers',
+          'Hotels, showrooms and venues',
+          'Schools and training teams that need people to explore a place remotely',
+        ],
+        p: ['Anyone who needs people to understand a space before they visit it can use one. Typical users:'],
+      },
+      {
+        p: [
+          'Beta Works, a studio in Lahore, Pakistan, builds 3D virtual tours and the websites and CRMs that go with them. If you are weighing options, our guide to what a tour costs in Pakistan explains how quotes are made up.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: '360-tour-vs-3d-virtual-tour',
+    title: '360° tour vs 3D virtual tour: which do you need?',
+    description:
+      'A 360° tour is built from photos of a real space. A 3D tour is modelled from drawings and can show a building that is not built yet. How to choose.',
+    date: '2026-12-16',
+    readMins: 3,
+    image: '/work/podmore.jpg',
+    service: '3d-virtual-tours',
+    link: ['See our real estate web development and 3D tour work', '/real-estate-it-services-pakistan'],
+    sections: [
+      {
+        p: [
+          'Choose a 360° tour if the space already exists and you want to show it as it is. Choose a full 3D tour if it is not built yet, or if you want to show finishes and layouts that do not exist in a photo.',
+        ],
+      },
+      {
+        h: '360° tour',
+        p: [
+          'It is made from panoramic photographs taken inside a finished space. It is quicker to produce and looks exactly like the real place. It cannot show anything you cannot photograph, and it cannot change furniture or finishes.',
+        ],
+      },
+      {
+        h: 'Full 3D tour',
+        p: [
+          'It is modelled from architectural drawings. That makes off-plan selling possible, and the same model can show different finishes, day and night lighting and the view from the balcony. It takes more work to build.',
+        ],
+      },
+      {
+        h: 'A simple way to decide',
+        list: [
+          'Space is finished and you want it shown as is: 360° tour',
+          'Project is under construction or not started: full 3D tour',
+          'You want buyers to compare finish options: full 3D tour',
+          'You need something live this week on a small budget: 360° tour',
+        ],
+        p: ['Many developers use a 3D tour while they sell off-plan and add 360° tours of the finished show home. As a rule of thumb:'],
+      },
+    ],
+  },
+  {
     slug: '3d-virtual-tour-cost-pakistan',
     title: 'How much does a 3D virtual tour cost in Pakistan?',
     description:

@@ -83,7 +83,6 @@ const organization = {
   email: site.email,
   telephone: site.phone,
   priceRange: '$$',
-  foundingDate: '2026',
   address: {
     '@type': 'PostalAddress',
     addressLocality: site.city,
