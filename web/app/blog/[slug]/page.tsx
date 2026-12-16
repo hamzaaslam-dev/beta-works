@@ -65,6 +65,13 @@ export default async function PostPage({ params }: Props) {
               </Link>
             </p>
           )}
+          {p.link && (
+            <p>
+              <Link href={p.link[1]} className="inline-flex min-h-11 items-center gap-2 font-semibold text-volt-hi hover:text-chrome">
+                {p.link[0]} <ArrowRight className="h-5 w-5" aria-hidden />
+              </Link>
+            </p>
+          )}
         </div>
       </article>
       <section className="wrap pb-20 md:pb-28">

@@ -75,6 +75,13 @@ export default function HomePage() {
           </p>
         </div>
         <ServiceList items={services} />
+        <p className="mt-10 max-w-[62ch] text-dim">
+          Selling or developing property? See our{' '}
+          <Link href="/real-estate-it-services-pakistan" className="text-chrome underline underline-offset-4 hover:text-volt-hi">
+            real estate web development and 3D virtual tours
+          </Link>
+          .
+        </p>
       </section>
 
       {/* Process */}

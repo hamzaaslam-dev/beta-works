@@ -40,6 +40,16 @@ export default async function ServicePage({ params }: Props) {
       <section className="wrap pb-12 md:pb-16" aria-label="Summary">
         <p className="max-w-[70ch] text-lg text-steel">
           <strong className="font-semibold text-chrome">{s.name} at Beta Works.</strong> {s.short} We are a studio in Pakistan working with clients worldwide. Quotes are in PKR or USD, and we reply within 24 hours on working days.
+          {['3d-virtual-tours', 'web-development', 'crm-development', '3d-animated-websites'].includes(s.slug) && (
+            <>
+              {' '}
+              Building or selling property? See our{' '}
+              <Link href="/real-estate-it-services-pakistan" className="text-chrome underline underline-offset-4 hover:text-volt-hi">
+                real estate IT services
+              </Link>
+              .
+            </>
+          )}
         </p>
       </section>
 

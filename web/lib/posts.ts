@@ -6,10 +6,134 @@ export type Post = {
   readMins: number
   image: string
   service: string // related service slug, linked at the end of the post
+  link?: [label: string, href: string] // optional extra link shown after the service link
   sections: { h?: string; p: string[]; list?: string[] }[]
 }
 
 export const posts: Post[] = [
+  {
+    slug: '3d-virtual-tour-cost-pakistan',
+    title: 'How much does a 3D virtual tour cost in Pakistan?',
+    description:
+      'What decides the price of a 3D virtual tour in Pakistan: 360° photos or full 3D, number of units, lighting, hotspots and hosting, and how to compare quotes.',
+    date: '2026-12-16',
+    readMins: 5,
+    image: '/work/podmore.jpg',
+    service: '3d-virtual-tours',
+    link: ['See our real estate web development and 3D tour work', '/real-estate-it-services-pakistan'],
+    sections: [
+      {
+        p: [
+          'There is no single price for a 3D virtual tour, and any agency that quotes one without asking questions is guessing. The cost depends on a handful of choices. Know them and you can brief clearly and compare quotes fairly.',
+        ],
+      },
+      {
+        h: '360° photo tour or full 3D model',
+        p: [
+          'A 360° tour is built from photographs of a space that already exists. It is the quicker, lower-cost route for a finished show home, hotel or showroom. A full 3D tour is modelled from architectural drawings, so it can show an apartment or villa that is not built yet. It takes more work, and it is what makes off-plan selling possible.',
+        ],
+      },
+      {
+        h: 'How many units and spaces',
+        p: [
+          'One apartment is a different job from a whole tower or a 50-plot society with several house types. List how many unit types you need to show, not how many units you are selling. Ten identical flats usually need one model, not ten.',
+        ],
+      },
+      {
+        h: 'Level of detail and lighting',
+        p: [
+          'Furniture, finishes and day and night lighting add realism and add time. Decide whether buyers need to see exact materials and a real view from the balcony, or whether a cleaner, simpler model is enough for the stage you are at.',
+        ],
+      },
+      {
+        h: 'What the buyer can do inside',
+        p: ['Interaction is where tours differ most. Each of these takes extra design and build time:'],
+        list: [
+          'A floor plan to jump between rooms',
+          'Hotspots with sizes, finishes and prices',
+          'An enquiry or WhatsApp button inside the tour',
+          'Several furniture or finish options',
+        ],
+      },
+      {
+        h: 'What you can give us',
+        p: [
+          'Good drawings and renders from your architect save the most time. If the plans are incomplete or only exist as photos, the first stage is working out the layout, and that is part of the price.',
+        ],
+      },
+      {
+        h: 'Hosting and updates',
+        p: [
+          'Ask where the tour lives, who owns it and what it costs to change a price or unit later. A tour that opens from a link on any phone, with no app, is easy to share on WhatsApp and in ads.',
+        ],
+      },
+      {
+        h: 'How to get a quote you can compare',
+        p: [
+          'Send the plans, the number of unit types and where the tour will be used. We reply within 24 hours on working days with a fixed price in PKR or USD. You can see a finished example in our Podmore Place apartment tour.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'real-estate-website-features-pakistan',
+    title: 'Real estate website features that bring in buyer enquiries',
+    description:
+      'The features a property developer or agency website in Pakistan needs to turn visitors into enquiries: fast mobile pages, WhatsApp, project pages, tours and a CRM.',
+    date: '2026-12-16',
+    readMins: 5,
+    image: '/work/madina.jpg',
+    service: 'web-development',
+    link: ['See our real estate web development and 3D tour work', '/real-estate-it-services-pakistan'],
+    sections: [
+      {
+        p: [
+          'A property website has one job: get a serious buyer to contact you. Looking good helps, but it is the features below that decide whether a visitor enquires or leaves.',
+        ],
+      },
+      {
+        h: 'A fast mobile site',
+        p: [
+          'Most buyers first see your project on a phone, often on mobile data and often from a social ad. If the page takes too long to load or the gallery is clumsy, they are gone. Speed comes before design.',
+        ],
+      },
+      {
+        h: 'One-tap enquiry',
+        p: [
+          'Put a WhatsApp and a call button on every project page, always visible on mobile. In Pakistan, many buyers would rather message than fill in a form. Keep the form short as a backup.',
+        ],
+      },
+      {
+        h: 'A real page for each project',
+        p: [
+          'Each project needs its own page with the location on a map, floor plans, unit sizes, payment plan, construction status and approvals. It answers the buyer’s questions before they ask, and it gives that project a page that can rank on Google.',
+        ],
+      },
+      {
+        h: 'A virtual tour on the project page',
+        p: [
+          'A browser-based 3D tour lets a buyer, including one overseas, see the unit without visiting. Put it on the project page, not hidden on another site.',
+        ],
+      },
+      {
+        h: 'Trust signals',
+        p: [
+          'Show completed projects, your real office address, the team and how to reach you. Buyers are making a large decision and look for proof that you will deliver.',
+        ],
+      },
+      {
+        h: 'A CRM behind the form',
+        p: [
+          'Enquiries from the site, WhatsApp and Meta lead ads should land in one pipeline, assigned to an agent and followed up. Without that, leads go cold in a shared inbox.',
+        ],
+      },
+      {
+        p: [
+          'We built the site for Madina Developer, a Lahore property developer, with a project catalogue, virtual tours and WhatsApp enquiries. If you are planning one, send us the brief and we will reply with a fixed price.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'website-cost-in-pakistan',
     title: 'What decides the cost of a website in Pakistan',
@@ -77,6 +201,7 @@ export const posts: Post[] = [
     readMins: 4,
     image: '/work/podmore.jpg',
     service: '3d-virtual-tours',
+    link: ['Real estate web development and 3D tours in Pakistan', '/real-estate-it-services-pakistan'],
     sections: [
       {
         p: [

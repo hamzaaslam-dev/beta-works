@@ -2,6 +2,7 @@ import { FaqList, PageHero, QuoteClose } from '@/components/blocks'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/json-ld'
 import { ProjectCard } from '@/components/project-card'
 import { pageMeta, projects } from '@/lib/content'
+import { posts } from '@/lib/posts'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -80,6 +81,24 @@ export default function RealEstatePage() {
             <ProjectCard key={p.slug} p={p} />
           ))}
         </div>
+      </section>
+      <section className="wrap pb-16 md:pb-24">
+        <h2 className="display h2 mb-8">Guides for property businesses</h2>
+        <ul>
+          {['3d-virtual-tour-cost-pakistan', 'real-estate-website-features-pakistan', '3d-virtual-tours-for-real-estate'].map((slug) => {
+            const g = posts.find((x) => x.slug === slug)
+            return (
+              g && (
+                <li key={slug} className="rule">
+                  <Link href={`/blog/${slug}`} className="group flex items-center justify-between gap-6 py-6">
+                    <span className="display h3 group-hover:text-volt-hi">{g.title}</span>
+                    <ArrowRight className="h-6 w-6 shrink-0 text-volt-hi" aria-hidden />
+                  </Link>
+                </li>
+              )
+            )
+          })}
+        </ul>
       </section>
       <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">Common questions</h2>
