@@ -214,7 +214,7 @@ export const posts: Post[] = [
       },
       {
         p: [
-          'We built the site for Madina Developer, a Lahore property developer, with a project catalogue, virtual tours and WhatsApp enquiries. If you are planning one, send us the brief and we will reply with a fixed price.',
+          'We built the site for Madina Developers, a Lahore property developer, with a project catalogue, virtual tours and WhatsApp enquiries. If you are planning one, send us the brief and we will reply with a fixed price.',
         ],
       },
     ],
