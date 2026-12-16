@@ -24,7 +24,7 @@ const offers = [
 const faqs = [
   {
     q: 'Do you build websites for real estate developers and agencies in Pakistan?',
-    a: 'Yes. We built the site for Madina Developer in Lahore and a property discovery site, Hissedari. We build project catalogues, listings, enquiry forms and WhatsApp links.',
+    a: 'Yes. We built the site for Madina Developers in Lahore and a property discovery site, Hissedari. We build project catalogues, listings, enquiry forms and WhatsApp links.',
   },
   {
     q: 'Can you make a 3D virtual tour of a project that is not built yet?',
