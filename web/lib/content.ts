@@ -134,7 +134,7 @@ export const services: Service[] = [
     ],
     proof: [
       {
-        name: 'Madina Developer',
+        name: 'Madina Developers',
         url: 'https://www.madinadevelopers.com.pk/',
         image: '/work/madina.jpg',
         note: 'Real estate developer in Lahore: project catalogue, virtual tours, 3D models and WhatsApp enquiries.',
@@ -609,7 +609,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'madina-developer',
-    name: 'Madina Developer',
+    name: 'Madina Developers',
     tag: 'Real estate · Web',
     description: 'Lahore property developer site with project catalogue, virtual tours and 3D models.',
     url: 'https://www.madinadevelopers.com.pk/',
