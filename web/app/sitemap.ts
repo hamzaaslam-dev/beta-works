@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', priority: 1 },
     { path: '/software-company-lahore', priority: 0.9 },
     { path: '/web-development-company-pakistan', priority: 0.8 },
+    { path: '/real-estate-it-services-pakistan', priority: 0.9 },
     { path: '/services', priority: 0.8 },
     ...services.map((s) => ({ path: `/services/${s.slug}`, priority: 0.9 })),
     { path: '/work', priority: 0.7 },

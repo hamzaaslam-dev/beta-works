@@ -16,6 +16,7 @@ ${services.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.short}
 
 ## Key pages
 - [Web development company in Pakistan](${site.url}/web-development-company-pakistan): what we build and how we work with Pakistani businesses
+- [Real estate web development and 3D virtual tours in Pakistan](${site.url}/real-estate-it-services-pakistan): websites, 3D tours and CRMs for developers and agencies
 - [Our work](${site.url}/work): live client projects
 - [About and team](${site.url}/about)
 - [FAQ](${site.url}/faq): pricing, timelines, ownership and process

@@ -1,0 +1,93 @@
+import { FaqList, PageHero, QuoteClose } from '@/components/blocks'
+import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/json-ld'
+import { ProjectCard } from '@/components/project-card'
+import { pageMeta, projects } from '@/lib/content'
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+
+const path = '/real-estate-it-services-pakistan'
+
+export const metadata = pageMeta(
+  'Real Estate Web Development & 3D Virtual Tours in Pakistan | Beta Works',
+  'Beta Works builds real estate websites, 3D virtual tours, CRMs and lead systems for developers and agencies in Pakistan. Sell off-plan to local and overseas buyers.',
+  path
+)
+
+const offers = [
+  ['Real estate websites', 'Project catalogues, plot and unit listings, floor plans, maps and one-tap WhatsApp enquiries. Fast on mobile data and structured so each project can rank on Google.', '/services/web-development'],
+  ['3D virtual tours', 'Buyers walk through apartments, villas and show homes from a link, before construction ends. Works on any phone, no app or headset.', '/services/3d-virtual-tours'],
+  ['Real estate CRM', 'Capture leads from your site, WhatsApp and Meta lead ads in one pipeline, assign them to agents and see which campaign sells.', '/services/crm-development'],
+  ['3D animated websites', 'Cinematic project launch pages with scroll-driven 3D that still load quickly on a phone.', '/services/3d-animated-websites'],
+] as const
+
+const faqs = [
+  {
+    q: 'Do you build websites for real estate developers and agencies in Pakistan?',
+    a: 'Yes. We built the site for Madina Developer in Lahore and a property discovery site, Hissedari. We build project catalogues, listings, enquiry forms and WhatsApp links.',
+  },
+  {
+    q: 'Can you make a 3D virtual tour of a project that is not built yet?',
+    a: 'Yes. We model the space in 3D from architectural plans and renders, so buyers can walk through off-plan units. Our Podmore Place tour is an example you can open now.',
+  },
+  {
+    q: 'Will a virtual tour help me sell to overseas Pakistanis?',
+    a: 'It lets buyers abroad see a unit without travelling. We cannot promise sales, but it removes the "I cannot see it" objection, and the link works on any phone.',
+  },
+  {
+    q: 'Do you offer a CRM for property sales teams?',
+    a: 'Yes. We build custom CRMs with lead pipelines, agent assignment and WhatsApp and Meta lead ad capture, shaped to how your team already sells.',
+  },
+  {
+    q: 'How much does it cost?',
+    a: 'It depends on the number of projects, pages and whether you need 3D. Send the quotation form and we reply within 24 hours on working days with a fixed price in PKR or USD.',
+  },
+]
+
+export default function RealEstatePage() {
+  const work = projects.filter((p) => p.image && ['madina-developer', 'podmore-place', 'mini-crm'].includes(p.slug))
+  return (
+    <>
+      <PageHero
+        crumbs={[['Real estate IT services', path]]}
+        title="Real estate web development and 3D virtual tours in Pakistan"
+        lead="Beta Works is a software company in Lahore. We build websites, 3D virtual tours and CRMs for property developers, agencies and housing projects in Pakistan and for overseas buyers."
+      >
+        <Link href="/quote" className="btn btn-volt">
+          Get a free quote
+          <ArrowRight className="h-5 w-5" aria-hidden />
+        </Link>
+      </PageHero>
+      <section className="wrap pb-16 md:pb-24">
+        <h2 className="display h2 mb-8">What we build for property businesses</h2>
+        <dl>
+          {offers.map(([title, body, href]) => (
+            <div key={title} className="rule draw grid gap-x-12 gap-y-2 py-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+              <dt className="display h3">{title}</dt>
+              <dd>
+                {body}{' '}
+                <Link href={href} className="text-chrome underline underline-offset-4 hover:text-volt-hi">
+                  Learn more
+                </Link>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section className="wrap pb-16 md:pb-24">
+        <h2 className="display h2 mb-8">Real estate work you can open</h2>
+        <div className="grid gap-12 md:grid-cols-2">
+          {work.map((p) => (
+            <ProjectCard key={p.slug} p={p} />
+          ))}
+        </div>
+      </section>
+      <section className="wrap pb-16 md:pb-24">
+        <h2 className="display h2 mb-8">Common questions</h2>
+        <FaqList faqs={faqs} />
+      </section>
+      <QuoteClose />
+      <JsonLd data={breadcrumbSchema([['Real estate IT services', path]])} />
+      <JsonLd data={faqSchema(faqs)} />
+    </>
+  )
+}

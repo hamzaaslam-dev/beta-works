@@ -11,6 +11,7 @@ const studio = [
   ['Contact', '/contact'],
   ['Software company in Lahore', '/software-company-lahore'],
   ['Web development in Pakistan', '/web-development-company-pakistan'],
+  ['Real estate IT services', '/real-estate-it-services-pakistan'],
 ]
 
 export function SiteFooter() {
