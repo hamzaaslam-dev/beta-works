@@ -6,6 +6,7 @@ const studio = [
   ['Work', '/work'],
   ['About', '/about'],
   ['Blog', '/blog'],
+  ['Pricing', '/pricing'],
   ['FAQ', '/faq'],
   ['Get a quote', '/quote'],
   ['Contact', '/contact'],

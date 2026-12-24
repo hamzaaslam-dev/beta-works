@@ -55,7 +55,18 @@ export default async function ServicePage({ params }: Props) {
               </a>
             </span>
           ))}
-          . Beta Works quotes in PKR or USD and replies within 24 hours on working days.
+          .{' '}
+          {s.price ? (
+            <>
+              {s.price} See the{' '}
+              <Link href="/pricing" className={ext}>
+                price list and estimator
+              </Link>
+              .
+            </>
+          ) : (
+            'Beta Works quotes in PKR or USD and replies within 24 hours on working days.'
+          )}
           {['3d-virtual-tours', 'web-development', 'crm-development', '3d-animated-websites'].includes(s.slug) && (
             <>
               {' '}

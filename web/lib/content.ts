@@ -61,6 +61,23 @@ export function pageMeta(title: string, description: string, path: string): Meta
   }
 }
 
+/** Published prices in US dollars. Everything not listed here is quoted per project. */
+export const pricing = {
+  // shortcut: fixed exchange rate, drifts as the rupee moves; update it and rateDate monthly, or fetch at build time if that becomes a chore.
+  usdToPkr: 277,
+  rateDate: '2026-12-24',
+  website: 500, // up to 5 pages
+  website3d: 1000,
+  tourPerFloor: 1000,
+  crmSubscription: 299, // every 6 months
+  crmOneTime: 5000,
+}
+
+export const usd = (n: number) => '$' + n.toLocaleString('en-US')
+/** A US dollar amount shown in rupees, rounded to the nearest Rs 500. */
+export const inPkr = (n: number) => 'Rs ' + (Math.round((n * pricing.usdToPkr) / 500) * 500).toLocaleString('en-US')
+const both = (n: number) => `${usd(n)} (about ${inPkr(n)})`
+
 export const team = [
   { id: 'alyan', name: 'Muhammad Alyan Bukhari', role: 'Co-founder & Creative Director', image: '/team/alyan.jpg', founder: true },
   { id: 'hamza', name: 'Hamza Aslam', role: 'Co-founder & Lead Developer', image: '/team/hamza.jpg', founder: true },
@@ -86,6 +103,8 @@ export type Service = {
   entity: string
   /** Official sites of the tools and standards used, shown as outbound references. */
   tools: [label: string, href: string][]
+  /** Published price, one sentence. Omitted for services quoted per project. */
+  price?: string
   deliverables: string[]
   uses: { title: string; body: string }[]
   steps: { title: string; body: string }[]
@@ -111,6 +130,7 @@ export const services: Service[] = [
       'Web development is the design, building and upkeep of websites and web applications. Beta Works is a software company in Lahore, Pakistan that builds marketing sites, web apps and dashboards with React, Next.js and TypeScript for businesses in Pakistan and abroad.',
     entity: 'https://en.wikipedia.org/wiki/Web_development',
     tools: [['Next.js', 'https://nextjs.org/'], ['React', 'https://react.dev/'], ['Core Web Vitals', 'https://web.dev/articles/vitals']],
+    price: `A website of up to five pages costs ${both(pricing.website)}.`,
     deliverables: [
       'Marketing and landing sites',
       'SaaS platforms and dashboards',
@@ -142,7 +162,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'How much does a website cost in Pakistan?',
-        a: 'The cost depends on the number of pages, whether the design is custom, the features such as logins, payments or a CMS, and who writes the content. Beta Works gives a fixed quote in PKR or USD after a short brief.',
+        a: `A website of up to five pages from Beta Works costs ${both(pricing.website)}. Larger sites and web apps are priced by the number of pages and features, with a fixed quote in PKR or USD after a short brief.`,
       },
       {
         q: 'Which technology do you build websites with?',
@@ -187,6 +207,7 @@ export const services: Service[] = [
       'A 3D animated website is a site where 3D models and scenes are rendered live in the browser with WebGL and respond to scroll, touch and clicks. Beta Works builds 3D animated websites with Three.js and keeps the text as normal HTML, so the page stays fast on phones and readable by search engines.',
     entity: 'https://en.wikipedia.org/wiki/WebGL',
     tools: [['Three.js', 'https://threejs.org/'], ['WebGL', 'https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API']],
+    price: `A 3D animated website costs ${both(pricing.website3d)}.`,
     deliverables: [
       'Interactive WebGL scenes with Three.js',
       'Scroll-driven storytelling and page transitions',
@@ -216,6 +237,10 @@ export const services: Service[] = [
       { title: 'Tune', body: 'We measure load time and frame rate, and trim until it is smooth.' },
     ],
     faqs: [
+      {
+        q: 'How much does a 3D animated website cost?',
+        a: `A 3D animated website from Beta Works costs ${both(pricing.website3d)}. The price is confirmed in a written quote once the scenes and pages are agreed.`,
+      },
       {
         q: 'Will a 3D website be slow on mobile?',
         a: 'Not if it is built properly. We load 3D only when it is needed, keep models small, pause animation off screen and provide a lighter version for older devices.',
@@ -253,6 +278,7 @@ export const services: Service[] = [
       'A 3D virtual tour is an interactive walk-through of a space that opens in a web browser, with no app or headset. Beta Works builds 360° photo tours of finished spaces and fully modelled 3D tours of unbuilt projects for real estate developers, hotels and showrooms in Pakistan and overseas.',
     entity: 'https://en.wikipedia.org/wiki/Virtual_tour',
     tools: [['Three.js', 'https://threejs.org/'], ['WebGL', 'https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API']],
+    price: `A 3D virtual tour costs ${both(pricing.tourPerFloor)} per floor.`,
     deliverables: [
       '360° photo tours of existing spaces',
       'Fully 3D tours of unbuilt projects from plans',
@@ -284,7 +310,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: 'How much does a 3D virtual tour cost in Pakistan?',
-        a: 'The price depends on whether it is a 360° photo tour or a fully modelled 3D tour, how many unit types are shown, the level of detail and lighting, and what buyers can do inside. Beta Works sends a fixed quote in PKR or USD once those are known.',
+        a: `Beta Works charges ${both(pricing.tourPerFloor)} per floor for a 3D virtual tour. Unusual detail or interaction can change the scope, and the final price is confirmed in a written quote in PKR or USD.`,
       },
       {
         q: 'What is the difference between a 360° tour and a 3D tour?',
@@ -402,6 +428,7 @@ export const services: Service[] = [
       'A custom CRM is customer relationship management software built around one team’s own sales process instead of a generic template. Beta Works builds custom CRMs that take in leads from Meta lead ads, website forms and WhatsApp, assign them to the right person and report which campaign produced each sale.',
     entity: 'https://en.wikipedia.org/wiki/Customer_relationship_management',
     tools: [['Meta lead ads', 'https://www.facebook.com/business/ads/lead-ads']],
+    price: `The CRM costs ${usd(pricing.crmSubscription)} (about ${inPkr(pricing.crmSubscription)}) every six months as a subscription, or ${both(pricing.crmOneTime)} as a one-time payment.`,
     deliverables: [
       'Lead pipelines with custom stages',
       'Meta lead ads, website form and WhatsApp intake',
@@ -431,6 +458,10 @@ export const services: Service[] = [
       { title: 'Roll out', body: 'Data is imported, your team is trained and we stay on hand for the first weeks.' },
     ],
     faqs: [
+      {
+        q: 'How much does the CRM cost?',
+        a: `The Beta Works CRM costs ${usd(pricing.crmSubscription)} (about ${inPkr(pricing.crmSubscription)}) every six months as a subscription, or ${both(pricing.crmOneTime)} as a one-time payment.`,
+      },
       {
         q: 'Why build a custom CRM instead of using an existing one?',
         a: 'When your pipeline, roles or integrations do not fit a standard CRM, a custom build removes the workarounds and monthly per-seat fees. If an existing CRM fits, we will tell you.',

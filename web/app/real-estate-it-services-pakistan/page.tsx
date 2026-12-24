@@ -1,7 +1,7 @@
 import { FaqList, PageHero, QuoteClose } from '@/components/blocks'
 import { JsonLd, breadcrumbSchema, faqSchema, orgId, topic } from '@/components/json-ld'
 import { ProjectCard } from '@/components/project-card'
-import { pageMeta, projects, site } from '@/lib/content'
+import { inPkr, pageMeta, pricing, projects, site, usd } from '@/lib/content'
 import { posts } from '@/lib/posts'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -48,7 +48,7 @@ const faqs = [
   },
   {
     q: 'How much does it cost?',
-    a: 'It depends on the number of projects, pages and whether you need 3D. Send the quotation form and we reply within 24 hours on working days with a fixed price in PKR or USD.',
+    a: `A website of up to five pages costs ${usd(pricing.website)} (about ${inPkr(pricing.website)}), and a 3D virtual tour costs ${usd(pricing.tourPerFloor)} (about ${inPkr(pricing.tourPerFloor)}) per floor. Larger projects get a fixed quote in PKR or USD within 24 hours on working days.`,
   },
 ]
 

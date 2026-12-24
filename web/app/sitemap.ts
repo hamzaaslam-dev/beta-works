@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       lastModified: new Date(p.updated ?? p.date),
     })),
+    { path: '/pricing', priority: 0.9 },
     { path: '/quote', priority: 0.9 },
     { path: '/contact', priority: 0.7 },
     { path: '/faq', priority: 0.6 },

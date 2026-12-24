@@ -1,3 +1,5 @@
+import { inPkr, pricing, usd } from '@/lib/content'
+
 export type Post = {
   slug: string
   title: string
@@ -256,7 +258,7 @@ export const posts: Post[] = [
     sections: [
       {
         p: [
-          'There is no single price for a 3D virtual tour, and any agency that quotes one without asking questions is guessing. The cost depends on a handful of choices. Know them and you can brief clearly and compare quotes fairly.',
+          `Beta Works charges ${usd(pricing.tourPerFloor)} (about ${inPkr(pricing.tourPerFloor)}) per floor for a 3D virtual tour. Across the market, prices vary with a handful of choices. Know them and you can brief clearly and compare quotes fairly.`,
         ],
       },
       {
@@ -389,7 +391,7 @@ export const posts: Post[] = [
     sections: [
       {
         p: [
-          'Ask five agencies to quote the same website and you can get five very different numbers. That is rarely because someone is overcharging. It is because each one has pictured a different site. Here is what actually moves the price, so you can brief clearly and compare quotes fairly.',
+          `A website of up to five pages from Beta Works costs ${usd(pricing.website)} (about ${inPkr(pricing.website)}). Ask five agencies to quote the same website, though, and you can get five very different numbers, because each one has pictured a different site. Here is what moves the price, so you can brief clearly and compare quotes fairly.`,
         ],
       },
       {

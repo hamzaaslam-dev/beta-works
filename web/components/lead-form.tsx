@@ -33,10 +33,14 @@ export function LeadForm({ mode }: { mode: 'quote' | 'contact' }) {
 
   // /quote?service=3d-virtual-tours preselects the service the visitor came from.
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get('service')
-    const match = services.find((s) => s.slug === slug)
+    const params = new URLSearchParams(window.location.search)
+    const match = services.find((s) => s.slug === params.get('service'))
     const select = form.current?.elements.namedItem('service')
     if (match && select instanceof HTMLSelectElement) select.value = match.name
+    // /pricing passes the visitor's estimate along so it arrives with the request.
+    const estimate = params.get('estimate')
+    const message = form.current?.elements.namedItem('message')
+    if (estimate && message instanceof HTMLTextAreaElement && !message.value) message.value = estimate
   }, [])
 
   // Warm the thank-you page so the jump after sending is instant.

@@ -20,6 +20,10 @@ Beta Works is a four-person web development studio. It builds fast websites, e-c
 - Beta Works quotes in PKR or USD and replies within 24 hours on working days.
 - The official website of Beta Works is ${site.url}. Beta Works is not affiliated with betaworks (New York) or other companies with similar names.
 
+## Prices
+${services.filter((s) => s.price).map((s) => `- ${s.price}`).join('\n')}
+- Other services are quoted per project. Full price list and estimator: ${site.url}/pricing
+
 ## Services
 ${services.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.short}`).join('\n')}
 
@@ -28,6 +32,7 @@ ${services.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.short}
 - [Real estate web development and 3D virtual tours in Pakistan](${site.url}/real-estate-it-services-pakistan): websites, 3D tours and CRMs for developers and agencies
 - [Our work](${site.url}/work): live client projects
 - [About and team](${site.url}/about)
+- [Prices and estimator](${site.url}/pricing): published prices in USD and PKR
 - [FAQ](${site.url}/faq): pricing, timelines, ownership and process
 - [Get a free quote](${site.url}/quote)
 - [Contact](${site.url}/contact): ${site.email}, ${site.phone}
