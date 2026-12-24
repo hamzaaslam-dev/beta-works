@@ -2,10 +2,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
 import { FaqList, PageHero, QuoteClose } from '@/components/blocks'
-import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/json-ld'
+import { JsonLd, breadcrumbSchema, faqSchema, orgId, topic } from '@/components/json-ld'
 import { Pendulum } from '@/components/pendulum'
 import { ProjectCard } from '@/components/project-card'
 import { pageMeta, services, site } from '@/lib/content'
+import { posts } from '@/lib/posts'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -27,6 +28,8 @@ export default async function ServicePage({ params }: Props) {
   const others = services.filter((x) => x.slug !== s.slug).slice(0, 4)
   const featured = s.proof.find((p) => p.image)
   const rest = s.proof.filter((p) => p !== featured)
+  const guides = posts.filter((p) => p.service === s.slug)
+  const ext = 'text-chrome underline underline-offset-4 hover:text-volt-hi'
 
   return (
     <>
@@ -37,9 +40,22 @@ export default async function ServicePage({ params }: Props) {
         </Link>
       </PageHero>
 
-      <section className="wrap pb-12 md:pb-16" aria-label="Summary">
-        <p className="max-w-[70ch] text-lg text-steel">
-          <strong className="font-semibold text-chrome">{s.name} at Beta Works.</strong> {s.short} We are a studio in Pakistan working with clients worldwide. Quotes are in PKR or USD, and we reply within 24 hours on working days.
+      <section className="wrap pb-12 md:pb-16" aria-labelledby="what-title">
+        <h2 id="what-title" className="display h3 mb-4">
+          {s.whatQ}
+        </h2>
+        <p className="max-w-[70ch] text-lg text-steel">{s.what}</p>
+        <p className="mt-4 max-w-[70ch] text-steel">
+          Built with{' '}
+          {s.tools.map(([label, href], i) => (
+            <span key={href}>
+              {i > 0 && (i === s.tools.length - 1 ? ' and ' : ', ')}
+              <a href={href} target="_blank" rel="noopener noreferrer" className={ext}>
+                {label}
+              </a>
+            </span>
+          ))}
+          . Beta Works quotes in PKR or USD and replies within 24 hours on working days.
           {['3d-virtual-tours', 'web-development', 'crm-development', '3d-animated-websites'].includes(s.slug) && (
             <>
               {' '}
@@ -144,6 +160,21 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <div className="pt-16 md:pt-24" />
+      {guides.length > 0 && (
+        <section className="wrap pb-16 md:pb-24">
+          <h2 className="display h2 mb-8">Guides on this topic</h2>
+          <ul>
+            {guides.map((g) => (
+              <li key={g.slug} className="rule">
+                <Link href={`/blog/${g.slug}`} className="group flex items-center justify-between gap-6 py-5">
+                  <span className="display h3 group-hover:text-volt-hi">{g.title}</span>
+                  <ArrowRight className="h-6 w-6 shrink-0 text-volt-hi" aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">{s.name}: common questions</h2>
         <FaqList faqs={s.faqs} />
@@ -166,16 +197,23 @@ export default async function ServicePage({ params }: Props) {
       <QuoteClose title={`Planning a ${s.name.toLowerCase().replace('3d', '3D')} project?`} service={s.slug} />
 
       <JsonLd data={breadcrumbSchema([['Services', '/services'], [s.name, path]])} />
-      <JsonLd data={faqSchema(s.faqs)} />
+      <JsonLd data={faqSchema([{ q: s.whatQ, a: s.what }, ...s.faqs])} />
       <JsonLd
         data={{
           '@context': 'https://schema.org',
           '@type': 'Service',
+          '@id': `${site.url}${path}#service`,
           name: s.name,
           serviceType: s.name,
-          description: s.metaDescription,
+          description: s.what,
           url: site.url + path,
-          provider: { '@id': `${site.url}/#organization` },
+          provider: { '@id': orgId },
+          about: topic(s.name, s.entity),
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: `${s.name} deliverables`,
+            itemListElement: s.deliverables.map((d) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: d } })),
+          },
           areaServed: [
             { '@type': 'City', name: 'Lahore' },
             { '@type': 'Country', name: 'Pakistan' },

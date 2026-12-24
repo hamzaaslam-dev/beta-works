@@ -8,7 +8,7 @@ import { faqs, pageMeta, processSteps, projects, services } from '@/lib/content'
 
 export const metadata = pageMeta(
   'Best Web Development Company in Pakistan | Beta Works',
-  'Beta Works is a software and web development company in Lahore, Pakistan building websites, e-commerce stores, 3D virtual tours, 3D animated websites, CRMs and apps. Free quote.',
+  'Beta Works is a web development company in Lahore, Pakistan building websites, online stores, 3D virtual tours, CRMs and apps. Get a free quote.',
   '/'
 )
 

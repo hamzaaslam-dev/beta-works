@@ -3,20 +3,157 @@ export type Post = {
   title: string
   description: string
   date: string // ISO, shown and used for Article schema
+  updated?: string // ISO, set when the content changes after publishing
   readMins: number
   image: string
   service: string // related service slug, linked at the end of the post
   link?: [label: string, href: string] // optional extra link shown after the service link
   sections: { h?: string; p: string[]; list?: string[] }[]
+  /** Outside references that back up the post, shown as links at the end and as schema.org citations. */
+  sources?: [label: string, href: string][]
 }
 
 export const posts: Post[] = [
+  {
+    slug: 'how-to-choose-web-development-company-pakistan',
+    title: 'How to choose a web development company in Pakistan',
+    description:
+      'Seven checks before you hire a web development company in Pakistan: live work, who builds it, ownership, mobile speed, a written scope, support and price.',
+    date: '2026-12-24',
+    readMins: 5,
+    image: '/work/orient.jpg',
+    service: 'web-development',
+    sections: [
+      {
+        p: [
+          'Choose a web development company in Pakistan by checking seven things: live work you can open, who will actually build it, who owns the code and accounts, how fast their sites load on a phone, a written scope with a fixed price, support after launch, and the warning signs listed below.',
+        ],
+      },
+      {
+        h: 'Open their live work',
+        p: [
+          'Ask for links to sites that are live today, not screenshots. Open them on your own phone, on mobile data. If a portfolio piece is slow, broken or gone, that tells you how the company builds and maintains.',
+        ],
+      },
+      {
+        h: 'Ask who will build it',
+        p: [
+          'Some agencies sell the project and pass it to juniors or freelancers you never meet. Ask who designs, who codes and who you will talk to each week. A small team where the builders answer your messages often moves faster than a large one with layers in between.',
+        ],
+      },
+      {
+        h: 'Check who owns the code, domain and hosting',
+        p: [
+          'The domain, hosting and code should be in your name, with full access handed over at launch. If the agency holds the accounts, changing supplier later can mean rebuilding from nothing.',
+        ],
+      },
+      {
+        h: 'Test speed on a phone',
+        p: [
+          'Most visitors in Pakistan arrive on a phone. Run two of the agency’s sites through Google’s free PageSpeed Insights tool and look at the mobile result. Slow sites lose visitors and rank lower.',
+        ],
+      },
+      {
+        h: 'Get the scope and price in writing',
+        p: [
+          'A good quote lists the pages, features, number of design revisions, timeline and what is not included. A single number with no detail is a guess, and guesses grow.',
+        ],
+      },
+      {
+        h: 'Ask what happens after launch',
+        p: ['Websites need updates. Settle these before you sign:'],
+        list: [
+          'Who fixes bugs, for how long, and at what cost',
+          'What a maintenance plan costs and covers',
+          'Whether your team can edit content without a developer',
+          'How quickly they answer when something breaks',
+        ],
+      },
+      {
+        h: 'Warning signs',
+        p: ['Walk away, or ask harder questions, if you see any of these:'],
+        list: [
+          'No live sites to show',
+          'A price given before any questions are asked',
+          'The agency keeps the domain or hosting login',
+          'A guaranteed number one ranking on Google',
+          'No written scope',
+        ],
+      },
+      {
+        p: [
+          'Beta Works is a four-person software company in Lahore that builds websites, online stores, 3D virtual tours and CRMs. Every project on our work page is a live link, quotes are fixed and in writing, and the code and accounts are yours at handover. Use the same seven checks on us.',
+        ],
+      },
+    ],
+    sources: [
+      ['PageSpeed Insights (Google)', 'https://pagespeed.web.dev/'],
+      ['Core Web Vitals (web.dev)', 'https://web.dev/articles/vitals'],
+      ['SEO Starter Guide (Google Search Central)', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'],
+    ],
+  },
+  {
+    slug: 'property-portal-or-own-website-real-estate',
+    title: 'Property portal or your own website: what a developer needs',
+    description:
+      'A property portal brings reach. Your own website brings direct enquiries you control. Why real estate developers in Pakistan usually need both.',
+    date: '2026-12-24',
+    readMins: 4,
+    image: '/work/madina.jpg',
+    service: 'web-development',
+    link: ['Real estate web development and 3D tours in Pakistan', '/real-estate-it-services-pakistan'],
+    sections: [
+      {
+        p: [
+          'A property portal listing and your own website do different jobs. The portal puts your project in front of people who are already browsing property. Your website is where a buyer learns about the project in depth and contacts you directly. Most real estate developers need both.',
+        ],
+      },
+      {
+        h: 'What a portal does well',
+        p: [
+          'Portals have the audience. Someone looking for a plot or a flat in a city will often start there, so a listing gets your project seen by people who have never heard of you.',
+        ],
+      },
+      {
+        h: 'Where a portal falls short',
+        p: ['A listing is rented space. The limits are similar on most portals:'],
+        list: [
+          'Your listing sits beside competing projects',
+          'The layout and the details you can show are fixed',
+          'Enquiries pass through a platform you do not control',
+          'When the listing expires, the visibility ends',
+        ],
+      },
+      {
+        h: 'What your own website adds',
+        p: [
+          'On your own site there are no competitors on the page. You can show the master plan, payment plan, construction updates, floor plans and a 3D virtual tour, and every enquiry comes straight to your team by form or WhatsApp. When a buyer searches for your project by name, your site is what they should find first.',
+        ],
+      },
+      {
+        h: 'How they work together',
+        p: [
+          'Use the portal for discovery and the website to convince. Link the listing to your site where the portal allows it, keep prices and availability the same in both places, and send your ad traffic to your own pages so the leads land in your own CRM.',
+        ],
+      },
+      {
+        p: [
+          'Beta Works builds real estate websites, 3D virtual tours and CRMs for developers and agencies in Pakistan, including the Madina Developers website in Lahore.',
+        ],
+      },
+    ],
+    sources: [
+      ['RealEstateListing (Schema.org)', 'https://schema.org/RealEstateListing'],
+      ['SEO Starter Guide (Google Search Central)', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'],
+    ],
+  },
   {
     slug: 'what-is-a-3d-virtual-tour',
     title: 'What is a 3D virtual tour?',
     description:
       'A 3D virtual tour is an interactive walk-through of a space that opens in a web browser. What it is, how it differs from video, and who uses it.',
     date: '2026-12-16',
+    updated: '2026-12-24',
     readMins: 3,
     image: '/work/podmore.jpg',
     service: '3d-virtual-tours',
@@ -55,6 +192,10 @@ export const posts: Post[] = [
         ],
       },
     ],
+    sources: [
+      ['Virtual tour (Wikipedia)', 'https://en.wikipedia.org/wiki/Virtual_tour'],
+      ['WebGL API (MDN Web Docs)', 'https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API'],
+    ],
   },
   {
     slug: '360-tour-vs-3d-virtual-tour',
@@ -62,6 +203,7 @@ export const posts: Post[] = [
     description:
       'A 360° tour is built from photos of a real space. A 3D tour is modelled from drawings and can show a building that is not built yet. How to choose.',
     date: '2026-12-16',
+    updated: '2026-12-24',
     readMins: 3,
     image: '/work/podmore.jpg',
     service: '3d-virtual-tours',
@@ -95,6 +237,10 @@ export const posts: Post[] = [
         p: ['Many developers use a 3D tour while they sell off-plan and add 360° tours of the finished show home. As a rule of thumb:'],
       },
     ],
+    sources: [
+      ['Virtual tour (Wikipedia)', 'https://en.wikipedia.org/wiki/Virtual_tour'],
+      ['Off-plan property (Wikipedia)', 'https://en.wikipedia.org/wiki/Off-plan_property'],
+    ],
   },
   {
     slug: '3d-virtual-tour-cost-pakistan',
@@ -102,6 +248,7 @@ export const posts: Post[] = [
     description:
       'What decides the price of a 3D virtual tour in Pakistan: 360° photos or full 3D, number of units, lighting, hotspots and hosting, and how to compare quotes.',
     date: '2026-12-16',
+    updated: '2026-12-24',
     readMins: 5,
     image: '/work/podmore.jpg',
     service: '3d-virtual-tours',
@@ -159,6 +306,10 @@ export const posts: Post[] = [
         ],
       },
     ],
+    sources: [
+      ['Off-plan property (Wikipedia)', 'https://en.wikipedia.org/wiki/Off-plan_property'],
+      ['Three.js', 'https://threejs.org/'],
+    ],
   },
   {
     slug: 'real-estate-website-features-pakistan',
@@ -166,6 +317,7 @@ export const posts: Post[] = [
     description:
       'The features a property developer or agency website in Pakistan needs to turn visitors into enquiries: fast mobile pages, WhatsApp, project pages, tours and a CRM.',
     date: '2026-12-16',
+    updated: '2026-12-24',
     readMins: 5,
     image: '/work/madina.jpg',
     service: 'web-development',
@@ -218,6 +370,11 @@ export const posts: Post[] = [
         ],
       },
     ],
+    sources: [
+      ['RealEstateListing (Schema.org)', 'https://schema.org/RealEstateListing'],
+      ['SEO Starter Guide (Google Search Central)', 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide'],
+      ['Core Web Vitals (web.dev)', 'https://web.dev/articles/vitals'],
+    ],
   },
   {
     slug: 'website-cost-in-pakistan',
@@ -225,6 +382,7 @@ export const posts: Post[] = [
     description:
       'The real factors behind a website quote in Pakistan: page count, design, content, integrations and hosting, and how to get a quote you can compare.',
     date: '2026-12-11',
+    updated: '2026-12-24',
     readMins: 5,
     image: '/work/madina.jpg',
     service: 'web-development',
@@ -276,6 +434,10 @@ export const posts: Post[] = [
         ],
       },
     ],
+    sources: [
+      ['Core Web Vitals (web.dev)', 'https://web.dev/articles/vitals'],
+      ['Next.js', 'https://nextjs.org/'],
+    ],
   },
   {
     slug: '3d-virtual-tours-for-real-estate',
@@ -283,6 +445,7 @@ export const posts: Post[] = [
     description:
       'How browser-based 3D virtual tours help property developers sell off-plan, reach overseas buyers and get better-qualified site visits.',
     date: '2026-12-04',
+    updated: '2026-12-24',
     readMins: 4,
     image: '/work/podmore.jpg',
     service: '3d-virtual-tours',
@@ -328,6 +491,10 @@ export const posts: Post[] = [
         ],
       },
     ],
+    sources: [
+      ['Off-plan property (Wikipedia)', 'https://en.wikipedia.org/wiki/Off-plan_property'],
+      ['Virtual tour (Wikipedia)', 'https://en.wikipedia.org/wiki/Virtual_tour'],
+    ],
   },
   {
     slug: 'shopify-or-custom-online-store',
@@ -335,6 +502,7 @@ export const posts: Post[] = [
     description:
       'A plain comparison of Shopify and custom-built e-commerce for businesses in Pakistan: cost, speed to launch, payments, flexibility and growth.',
     date: '2026-11-27',
+    updated: '2026-12-24',
     readMins: 5,
     image: '/work/orient.jpg',
     service: 'ecommerce-development',
@@ -383,6 +551,10 @@ export const posts: Post[] = [
         ],
       },
     ],
+    sources: [
+      ['Shopify', 'https://www.shopify.com/'],
+      ['Next.js', 'https://nextjs.org/'],
+    ],
   },
   {
     slug: 'custom-crm-vs-off-the-shelf',
@@ -390,6 +562,7 @@ export const posts: Post[] = [
     description:
       'When an off-the-shelf CRM is enough, when a custom CRM pays off, and what to plan for so every lead gets followed up.',
     date: '2026-11-20',
+    updated: '2026-12-24',
     readMins: 4,
     image: '/work/minicrm.jpg',
     service: 'crm-development',
@@ -427,6 +600,10 @@ export const posts: Post[] = [
           'Mini CRM, one of our recent builds, was designed around one idea: every lead gets a call. If your current tools make that hard, it may be time for something built around how your team actually sells.',
         ],
       },
+    ],
+    sources: [
+      ['Customer relationship management (Wikipedia)', 'https://en.wikipedia.org/wiki/Customer_relationship_management'],
+      ['Lead ads (Meta for Business)', 'https://www.facebook.com/business/ads/lead-ads'],
     ],
   },
 ]

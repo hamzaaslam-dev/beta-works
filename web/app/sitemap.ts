@@ -6,7 +6,7 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Bump this when page content changes; a build-time date would claim every page changed on every deploy.
-  const updated = new Date('2026-12-16')
+  const updated = new Date('2026-12-24')
   const pages: { path: string; priority: number; lastModified?: Date }[] = [
     { path: '', priority: 1 },
     { path: '/software-company-lahore', priority: 0.9 },
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((p) => ({
       path: `/blog/${p.slug}`,
       priority: 0.7,
-      lastModified: new Date(p.date),
+      lastModified: new Date(p.updated ?? p.date),
     })),
     { path: '/quote', priority: 0.9 },
     { path: '/contact', priority: 0.7 },

@@ -1,20 +1,13 @@
 import Image from 'next/image'
 import { PageHero, QuoteClose } from '@/components/blocks'
-import { JsonLd, breadcrumbSchema } from '@/components/json-ld'
-import { pageMeta, site } from '@/lib/content'
+import { JsonLd, breadcrumbSchema, personSchema } from '@/components/json-ld'
+import { pageMeta, site, team } from '@/lib/content'
 
 export const metadata = pageMeta(
   'About Beta Works | Software Company in Lahore, Pakistan',
   'Beta Works is a software and web development company based in Lahore, Pakistan, building websites, e-commerce stores, 3D experiences and apps for clients worldwide.',
   '/about'
 )
-
-const team = [
-  { name: 'Muhammad Alyan Bukhari', role: 'Co-founder & Creative Director', image: '/team/alyan.jpg' },
-  { name: 'Hamza Aslam', role: 'Co-founder & Lead Developer', image: '/team/hamza.jpg' },
-  { name: 'Shehroz Mazhar', role: '3D & Frontend Developer', image: '/team/shehroz.jpg' },
-  { name: 'Usman Hassan', role: 'Project & Client Manager', image: null },
-]
 
 const facts = [
   ['What it is', 'A software and web development studio at beta-works.com, also written BetaWorks.'],
@@ -115,7 +108,7 @@ export default function AboutPage() {
           name: site.name,
           alternateName: site.alternateName,
           url: site.url,
-          employee: team.map((m) => ({ '@type': 'Person', name: m.name, jobTitle: m.role, ...(m.image && { image: site.url + m.image }) })),
+          employee: team.map(personSchema),
         }}
       />
     </>

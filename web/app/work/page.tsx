@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { PageHero, QuoteClose } from '@/components/blocks'
-import { JsonLd, breadcrumbSchema } from '@/components/json-ld'
+import { JsonLd, breadcrumbSchema, orgId } from '@/components/json-ld'
 import { ProjectCard } from '@/components/project-card'
 import { pageMeta, projects } from '@/lib/content'
 
@@ -14,7 +14,7 @@ export default function WorkPage() {
   const featured = projects.filter((p) => p.image)
   return (
     <>
-      <PageHero crumbs={[['Work', '/work']]} title="Work" lead="Sites, stores and products we have built. Open any project to see it live." />
+      <PageHero crumbs={[['Work', '/work']]} title="Work" lead="Websites, online stores, 3D virtual tours and CRMs built by Beta Works for clients in Pakistan and abroad. Open any project to see it live." />
       <section className="wrap pb-20 md:pb-32">
         <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 md:gap-y-24">
           {featured.map((p, i) => (
@@ -48,6 +48,18 @@ export default function WorkPage() {
       </section>
       <QuoteClose title="Want yours on this list?" />
       <JsonLd data={breadcrumbSchema([['Work', '/work']])} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Projects built by Beta Works',
+          itemListElement: projects.map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            item: { '@type': 'CreativeWork', name: p.name, description: p.description, genre: p.tag, ...(p.url && { url: p.url }), creator: { '@id': orgId } },
+          })),
+        }}
+      />
     </>
   )
 }

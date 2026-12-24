@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
 import { PageHero, QuoteClose } from '@/components/blocks'
-import { JsonLd, breadcrumbSchema } from '@/components/json-ld'
+import { JsonLd, breadcrumbSchema, topic } from '@/components/json-ld'
 import { pageMeta, services, site } from '@/lib/content'
 import { formatDate, posts } from '@/lib/posts'
 
@@ -23,7 +23,9 @@ export default async function PostPage({ params }: Props) {
   const p = posts.find((x) => x.slug === slug)
   if (!p) notFound()
   const service = services.find((s) => s.slug === p.service)
-  const more = posts.filter((x) => x.slug !== p.slug).slice(0, 2)
+  // Same-topic posts first, so each guide links into its own cluster.
+  const others = posts.filter((x) => x.slug !== p.slug)
+  const more = [...others.filter((x) => x.service === p.service), ...others.filter((x) => x.service !== p.service)].slice(0, 3)
   const crumbs: [string, string][] = [
     ['Blog', '/blog'],
     [p.title, `/blog/${p.slug}`],
@@ -58,6 +60,20 @@ export default async function PostPage({ params }: Props) {
               )}
             </section>
           ))}
+          {p.sources && (
+            <section>
+              <h2 className="display h3 mb-4">Sources and further reading</h2>
+              <ul className="list-disc space-y-2 pl-6 text-steel marker:text-volt-hi">
+                {p.sources.map(([label, href]) => (
+                  <li key={href}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-chrome underline underline-offset-4 hover:text-volt-hi">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           {service && (
             <p className="rule pt-6">
               <Link href={`/services/${service.slug}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-volt-hi hover:text-chrome">
@@ -95,7 +111,10 @@ export default async function PostPage({ params }: Props) {
           headline: p.title,
           description: p.description,
           datePublished: p.date,
-          dateModified: p.date,
+          dateModified: p.updated ?? p.date,
+          isPartOf: { '@id': `${site.url}/#website` },
+          ...(service && { articleSection: service.name, about: topic(service.name, service.entity) }),
+          ...(p.sources && { citation: p.sources.map(([name, url]) => ({ '@type': 'CreativeWork', name, url })) }),
           image: site.url + p.image,
           url: `${site.url}/blog/${p.slug}`,
           mainEntityOfPage: `${site.url}/blog/${p.slug}`,

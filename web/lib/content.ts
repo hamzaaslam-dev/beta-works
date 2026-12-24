@@ -9,6 +9,8 @@ export const site = {
   phoneHref: 'tel:+923006180018',
   whatsapp: '923006180018',
   linkedin: 'https://www.linkedin.com/company/120904548/',
+  /** Public profiles of the same business, used for schema.org sameAs. Add Clutch, GoodFirms, Google Business Profile etc. here as each goes live. */
+  sameAs: ['https://www.linkedin.com/company/120904548/'],
   city: 'Lahore',
   region: 'Punjab',
   country: 'PK',
@@ -59,6 +61,13 @@ export function pageMeta(title: string, description: string, path: string): Meta
   }
 }
 
+export const team = [
+  { id: 'alyan', name: 'Muhammad Alyan Bukhari', role: 'Co-founder & Creative Director', image: '/team/alyan.jpg', founder: true },
+  { id: 'hamza', name: 'Hamza Aslam', role: 'Co-founder & Lead Developer', image: '/team/hamza.jpg', founder: true },
+  { id: 'shehroz', name: 'Shehroz Mazhar', role: '3D & Frontend Developer', image: '/team/shehroz.jpg', founder: false },
+  { id: 'usman', name: 'Usman Hassan', role: 'Project & Client Manager', image: null, founder: false },
+]
+
 export type Faq = { q: string; a: string }
 
 export type Service = {
@@ -70,6 +79,13 @@ export type Service = {
   metaDescription: string
   h1: string
   intro: string
+  /** Question and one-paragraph answer that define the service. Written to stand alone when quoted, so it names Beta Works. */
+  whatQ: string
+  what: string
+  /** Wikipedia page for the topic, used as the schema.org `about` entity. */
+  entity: string
+  /** Official sites of the tools and standards used, shown as outbound references. */
+  tools: [label: string, href: string][]
   deliverables: string[]
   uses: { title: string; body: string }[]
   steps: { title: string; body: string }[]
@@ -90,6 +106,11 @@ export const services: Service[] = [
     h1: 'Web development that loads fast and ranks',
     intro:
       'We design and build marketing sites, web apps and dashboards with React, Next.js and TypeScript. Every build is tuned for phones first, measured against Core Web Vitals and structured so search engines can read it.',
+    whatQ: 'What is web development?',
+    what:
+      'Web development is the design, building and upkeep of websites and web applications. Beta Works is a software company in Lahore, Pakistan that builds marketing sites, web apps and dashboards with React, Next.js and TypeScript for businesses in Pakistan and abroad.',
+    entity: 'https://en.wikipedia.org/wiki/Web_development',
+    tools: [['Next.js', 'https://nextjs.org/'], ['React', 'https://react.dev/'], ['Core Web Vitals', 'https://web.dev/articles/vitals']],
     deliverables: [
       'Marketing and landing sites',
       'SaaS platforms and dashboards',
@@ -119,6 +140,14 @@ export const services: Service[] = [
       { title: 'Launch', body: 'We deploy, set up analytics and Search Console, and hand over full access.' },
     ],
     faqs: [
+      {
+        q: 'How much does a website cost in Pakistan?',
+        a: 'The cost depends on the number of pages, whether the design is custom, the features such as logins, payments or a CMS, and who writes the content. Beta Works gives a fixed quote in PKR or USD after a short brief.',
+      },
+      {
+        q: 'Which technology do you build websites with?',
+        a: 'Beta Works builds websites with React, Next.js and TypeScript, and uses Shopify for most online stores. These tools produce fast pages that search engines can read.',
+      },
       {
         q: 'How long does a website take to build?',
         a: 'It depends on the number of pages and features. A focused marketing site is usually a matter of weeks; a web app with accounts and data takes longer. You get a timeline with your quote.',
@@ -153,6 +182,11 @@ export const services: Service[] = [
     h1: '3D animated websites that move with the visitor',
     intro:
       'We build websites where products rotate, scenes respond to scroll and pages feel alive, using WebGL and Three.js. The 3D is real, rendered in the browser, and engineered so it does not slow the page down on a phone.',
+    whatQ: 'What is a 3D animated website?',
+    what:
+      'A 3D animated website is a site where 3D models and scenes are rendered live in the browser with WebGL and respond to scroll, touch and clicks. Beta Works builds 3D animated websites with Three.js and keeps the text as normal HTML, so the page stays fast on phones and readable by search engines.',
+    entity: 'https://en.wikipedia.org/wiki/WebGL',
+    tools: [['Three.js', 'https://threejs.org/'], ['WebGL', 'https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API']],
     deliverables: [
       'Interactive WebGL scenes with Three.js',
       'Scroll-driven storytelling and page transitions',
@@ -214,6 +248,11 @@ export const services: Service[] = [
     h1: '3D virtual tours that let buyers walk in from anywhere',
     intro:
       'We build virtual tours that open straight from a link: no app, no headset. Visitors look around, move between rooms and tap hotspots for details, whether the space is already built or still on the drawing board.',
+    whatQ: 'What is a 3D virtual tour?',
+    what:
+      'A 3D virtual tour is an interactive walk-through of a space that opens in a web browser, with no app or headset. Beta Works builds 360° photo tours of finished spaces and fully modelled 3D tours of unbuilt projects for real estate developers, hotels and showrooms in Pakistan and overseas.',
+    entity: 'https://en.wikipedia.org/wiki/Virtual_tour',
+    tools: [['Three.js', 'https://threejs.org/'], ['WebGL', 'https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API']],
     deliverables: [
       '360° photo tours of existing spaces',
       'Fully 3D tours of unbuilt projects from plans',
@@ -243,6 +282,22 @@ export const services: Service[] = [
       { title: 'Publish', body: 'You get a link and an embed code that work on phone, tablet and desktop.' },
     ],
     faqs: [
+      {
+        q: 'How much does a 3D virtual tour cost in Pakistan?',
+        a: 'The price depends on whether it is a 360° photo tour or a fully modelled 3D tour, how many unit types are shown, the level of detail and lighting, and what buyers can do inside. Beta Works sends a fixed quote in PKR or USD once those are known.',
+      },
+      {
+        q: 'What is the difference between a 360° tour and a 3D tour?',
+        a: 'A 360° tour is built from photographs of a space that already exists. A 3D tour is modelled from architectural drawings, so it can show a building that is not built yet and can switch finishes or lighting.',
+      },
+      {
+        q: 'How long does a 3D virtual tour take to make?',
+        a: 'A 360° photo tour of a finished space is the quickest. A 3D tour modelled from drawings takes longer, because every room is built, furnished and lit. The timeline depends on the number of unit types and is stated in your quote.',
+      },
+      {
+        q: 'What do you need from us to start?',
+        a: 'For an unbuilt project we need the architectural plans, elevations and any renders or material references. For a finished space we need access to photograph it in 360°.',
+      },
       {
         q: 'Does the viewer need an app or VR headset?',
         a: 'No. The tour opens in the normal browser on a phone or computer. It can also be viewed in a headset if you want that.',
@@ -275,6 +330,11 @@ export const services: Service[] = [
     h1: 'E-commerce stores built to sell',
     intro:
       'We build online stores on Shopify and custom stacks: custom themes, headless storefronts, payment and courier integrations. The focus is a store that loads quickly, is easy to shop on a phone and is simple for your team to run.',
+    whatQ: 'What is e-commerce development?',
+    what:
+      'E-commerce development is the building of online stores: the catalogue, cart, checkout, payments and delivery set-up. Beta Works builds stores on Shopify and on custom Next.js storefronts, with local payment gateways, courier integrations and cash on delivery for the Pakistani market.',
+    entity: 'https://en.wikipedia.org/wiki/E-commerce',
+    tools: [['Shopify', 'https://www.shopify.com/'], ['Next.js', 'https://nextjs.org/']],
     deliverables: [
       'Custom Shopify 2.0 themes',
       'Headless storefronts (Hydrogen, Next.js)',
@@ -337,6 +397,11 @@ export const services: Service[] = [
     h1: 'Custom CRMs built around how your team sells',
     intro:
       'Off-the-shelf CRMs make you change how you work. We build CRMs that fit your pipeline: leads arrive from your ads and forms, the right person is alerted in seconds, and every sale is traced back to where it came from.',
+    whatQ: 'What is a custom CRM?',
+    what:
+      'A custom CRM is customer relationship management software built around one team’s own sales process instead of a generic template. Beta Works builds custom CRMs that take in leads from Meta lead ads, website forms and WhatsApp, assign them to the right person and report which campaign produced each sale.',
+    entity: 'https://en.wikipedia.org/wiki/Customer_relationship_management',
+    tools: [['Meta lead ads', 'https://www.facebook.com/business/ads/lead-ads']],
     deliverables: [
       'Lead pipelines with custom stages',
       'Meta lead ads, website form and WhatsApp intake',
@@ -398,6 +463,11 @@ export const services: Service[] = [
     h1: 'Simulation-based learning: teach it by letting them try it',
     intro:
       'We build interactive simulations for education and training. Instead of reading about a concept, learners change the inputs and watch what happens, in the browser, on any device. Try the pendulum below: it is a small example of the idea.',
+    whatQ: 'What is simulation-based learning?',
+    what:
+      'Simulation-based learning is teaching through interactive models of real systems: the learner changes an input and sees the result at once. Beta Works builds browser-based simulations and virtual labs for schools, universities and workplace training, including SimLab, a set of 13 science labs for Class 8 students in Punjab.',
+    entity: 'https://en.wikipedia.org/wiki/Simulation',
+    tools: [['PhET Interactive Simulations', 'https://phet.colorado.edu/']],
     deliverables: [
       'Science, maths and engineering simulations',
       'Workplace and safety training scenarios',
@@ -428,10 +498,6 @@ export const services: Service[] = [
     ],
     faqs: [
       {
-        q: 'What is simulation-based learning?',
-        a: 'It is learning by interacting with a working model of a real system. The learner changes something, sees the effect immediately and builds understanding through trial and feedback.',
-      },
-      {
         q: 'Does it work with our learning management system?',
         a: 'Yes. Simulations can be packaged as SCORM or xAPI modules, or embedded by link, so scores and completion flow into your LMS.',
       },
@@ -460,6 +526,11 @@ export const services: Service[] = [
     h1: 'Mobile apps for iOS and Android',
     intro:
       'We build cross-platform and native apps with Flutter, React Native, Swift and Kotlin, and take them through App Store and Play Store release. Builds are set up with automated testing and crash reporting from day one.',
+    whatQ: 'What is mobile app development?',
+    what:
+      'Mobile app development is the design and building of applications for iOS and Android phones and tablets. Beta Works builds cross-platform apps with Flutter and React Native and native apps with Swift and Kotlin, and handles App Store and Play Store release.',
+    entity: 'https://en.wikipedia.org/wiki/Mobile_app_development',
+    tools: [['Flutter', 'https://flutter.dev/'], ['React Native', 'https://reactnative.dev/'], ['App Store Review Guidelines', 'https://developer.apple.com/app-store/review/guidelines/']],
     deliverables: [
       'iOS and Android native apps',
       'Flutter and React Native apps',
@@ -514,6 +585,11 @@ export const services: Service[] = [
     h1: 'Automation that takes the busywork off your team',
     intro:
       'We map how work moves through your business, then connect your tools so routine steps happen on their own. We use n8n, Make, Zapier and Pipedream, or write custom pipelines when off-the-shelf tools are not enough.',
+    whatQ: 'What is business automation?',
+    what:
+      'Business automation is the use of software to carry out routine steps, such as logging a lead, sending a reply or updating a sheet, without a person doing them by hand. Beta Works builds automations with n8n, Make and Zapier, and writes custom pipelines where those tools are not enough.',
+    entity: 'https://en.wikipedia.org/wiki/Business_process_automation',
+    tools: [['n8n', 'https://n8n.io/'], ['Make', 'https://www.make.com/'], ['Zapier', 'https://zapier.com/']],
     deliverables: [
       'n8n, Make and Zapier workflows',
       'CRM and marketing automation',
@@ -592,6 +668,18 @@ export const faqs: Faq[] = [
   {
     q: 'How do I get a price?',
     a: 'Fill in the quotation form with what you need, your budget range and timeline. We reply within 24 hours on working days with a plan and a rough quote.',
+  },
+  {
+    q: 'What does Beta Works do?',
+    a: 'Beta Works is a software company in Lahore, Pakistan. It builds websites, e-commerce stores, 3D animated websites, 3D virtual tours, custom CRMs, learning simulations, mobile apps and business automation for clients in Pakistan and worldwide.',
+  },
+  {
+    q: 'Who runs Beta Works?',
+    a: 'Beta Works was co-founded by Muhammad Alyan Bukhari, Creative Director, and Hamza Aslam, Lead Developer. The team is four people, and the people you speak to are the people who build your project.',
+  },
+  {
+    q: 'Is Beta Works related to betaworks in New York?',
+    a: 'No. Beta Works at beta-works.com is an independent software company in Lahore, Pakistan. It has no connection to betaworks, the New York startup studio, or to other companies with similar names.',
   },
 ]
 

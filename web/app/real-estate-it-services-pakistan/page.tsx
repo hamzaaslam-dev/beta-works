@@ -1,7 +1,7 @@
 import { FaqList, PageHero, QuoteClose } from '@/components/blocks'
-import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/json-ld'
+import { JsonLd, breadcrumbSchema, faqSchema, orgId, topic } from '@/components/json-ld'
 import { ProjectCard } from '@/components/project-card'
-import { pageMeta, projects } from '@/lib/content'
+import { pageMeta, projects, site } from '@/lib/content'
 import { posts } from '@/lib/posts'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
@@ -9,7 +9,7 @@ import { ArrowRight } from 'lucide-react'
 const path = '/real-estate-it-services-pakistan'
 
 export const metadata = pageMeta(
-  'Real Estate Web Development & 3D Virtual Tours in Pakistan | Beta Works',
+  'Real Estate Websites & 3D Virtual Tours in Pakistan | Beta Works',
   'Beta Works builds real estate websites, 3D virtual tours, CRMs and lead systems for developers and agencies in Pakistan. Sell off-plan to local and overseas buyers.',
   path
 )
@@ -37,6 +37,14 @@ const faqs = [
   {
     q: 'Do you offer a CRM for property sales teams?',
     a: 'Yes. We build custom CRMs with lead pipelines, agent assignment and WhatsApp and Meta lead ad capture, shaped to how your team already sells.',
+  },
+  {
+    q: 'What should a real estate website include?',
+    a: 'A project catalogue with plots or units, floor plans, a map, payment plan details, photos or a 3D virtual tour, and a one-tap WhatsApp or enquiry button on every project page. It should load quickly on mobile data.',
+  },
+  {
+    q: 'Do I still need a website if my project is listed on a property portal?',
+    a: 'Usually yes. A portal brings reach, but your listing sits beside competitors and the enquiries pass through a platform you do not control. Your own website shows the project in depth and sends enquiries straight to your team.',
   },
   {
     q: 'How much does it cost?',
@@ -85,7 +93,7 @@ export default function RealEstatePage() {
       <section className="wrap pb-16 md:pb-24">
         <h2 className="display h2 mb-8">Guides for property businesses</h2>
         <ul>
-          {['3d-virtual-tour-cost-pakistan', 'real-estate-website-features-pakistan', '3d-virtual-tours-for-real-estate'].map((slug) => {
+          {['3d-virtual-tour-cost-pakistan', 'real-estate-website-features-pakistan', 'property-portal-or-own-website-real-estate', '360-tour-vs-3d-virtual-tour', '3d-virtual-tours-for-real-estate'].map((slug) => {
             const g = posts.find((x) => x.slug === slug)
             return (
               g && (
@@ -107,6 +115,26 @@ export default function RealEstatePage() {
       <QuoteClose />
       <JsonLd data={breadcrumbSchema([['Real estate IT services', path]])} />
       <JsonLd data={faqSchema(faqs)} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          '@id': `${site.url}${path}#service`,
+          name: 'Real estate web development and 3D virtual tours',
+          serviceType: 'Real estate IT services',
+          description: metadata.description,
+          url: site.url + path,
+          provider: { '@id': orgId },
+          about: topic('Real estate development', 'https://en.wikipedia.org/wiki/Real_estate_development'),
+          audience: { '@type': 'BusinessAudience', audienceType: 'Real estate developers, agencies and housing projects' },
+          areaServed: { '@type': 'Country', name: 'Pakistan' },
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Real estate IT services',
+            itemListElement: offers.map(([name, , href]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: site.url + href } })),
+          },
+        }}
+      />
     </>
   )
 }

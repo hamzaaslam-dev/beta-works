@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Geist } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { JsonLd } from '@/components/json-ld'
+import { JsonLd, personSchema, topic } from '@/components/json-ld'
 import { SmoothScroll } from '@/components/smooth-scroll'
-import { services, site } from '@/lib/content'
+import { services, site, team } from '@/lib/content'
 import './globals.css'
 
 const display = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], display: 'swap' })
@@ -103,15 +103,11 @@ const organization = {
     areaServed: ['PK', 'Worldwide'],
     availableLanguage: ['en', 'ur'],
   },
+  founder: team.filter((m) => m.founder).map(personSchema),
+  numberOfEmployees: { '@type': 'QuantitativeValue', value: team.length },
   knowsAbout: [
-    'Web development',
-    'Software development',
-    'Mobile app development',
-    'E-commerce development',
-    '3D virtual tours',
-    'Real estate software',
-    'CRM development',
-    'Business automation',
+    ...services.map((s) => topic(s.name, s.entity)),
+    topic('Real estate development', 'https://en.wikipedia.org/wiki/Real_estate_development'),
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
@@ -125,7 +121,7 @@ const organization = {
       },
     })),
   },
-  sameAs: [site.linkedin],
+  sameAs: site.sameAs,
 }
 
 const website = {

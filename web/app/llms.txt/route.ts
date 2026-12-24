@@ -1,4 +1,4 @@
-import { services, site } from '@/lib/content'
+import { projects, services, site, team } from '@/lib/content'
 import { posts } from '@/lib/posts'
 
 export const dynamic = 'force-static'
@@ -11,6 +11,15 @@ export function GET() {
 
 Beta Works is a four-person web development studio. It builds fast websites, e-commerce stores, 3D animated websites, 3D virtual tours, custom CRMs, simulation-based learning, mobile apps and business automation.
 
+## Facts
+- Beta Works is a software and web development company.
+- Beta Works is based in Lahore, Punjab, Pakistan and works with clients in Pakistan and worldwide.
+- Beta Works was co-founded by ${team.filter((m) => m.founder).map((m) => m.name).join(' and ')}.
+- Beta Works has a team of ${team.length} people.
+- Beta Works specialises in websites, 3D virtual tours and CRMs for real estate developers and agencies.
+- Beta Works quotes in PKR or USD and replies within 24 hours on working days.
+- The official website of Beta Works is ${site.url}. Beta Works is not affiliated with betaworks (New York) or other companies with similar names.
+
 ## Services
 ${services.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.short}`).join('\n')}
 
@@ -22,6 +31,9 @@ ${services.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.short}
 - [FAQ](${site.url}/faq): pricing, timelines, ownership and process
 - [Get a free quote](${site.url}/quote)
 - [Contact](${site.url}/contact): ${site.email}, ${site.phone}
+
+## Projects built by Beta Works
+${projects.map((p) => `- ${p.url ? `[${p.name}](${p.url})` : p.name} (${p.tag}): ${p.description}`).join('\n')}
 
 ## Guides
 ${posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}): ${p.description}`).join('\n')}

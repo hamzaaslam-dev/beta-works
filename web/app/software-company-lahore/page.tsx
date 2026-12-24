@@ -9,7 +9,7 @@ const path = '/software-company-lahore'
 
 export const metadata = pageMeta(
   'Software Company in Lahore | Beta Works',
-  'Beta Works is a software company in Lahore building websites, mobile apps, e-commerce stores, 3D virtual tours and CRMs for businesses in Lahore, across Pakistan and worldwide. Free quote.',
+  'Beta Works is a software company in Lahore building websites, mobile apps, online stores, 3D virtual tours and CRMs for businesses in Pakistan and abroad.',
   path
 )
 
